@@ -83,6 +83,10 @@ node audit.mjs sample
 python verify_workbook.py sample
 ```
 
+### Would another graphics card change the print list?
+
+The Arc B580 and Radeon RX 7900 XTX produced **87 identical replies out of 88** on the two fixtures and made **all 44 routing decisions the same way**. For T208, one device stopped at an uncertain selection. The other reached the font check and found two missing characters. Neither offered a badge. Each device repeated its own result on a fresh launch of the 14-message set. The [two-device check](portability/README.md) includes the raw replies and the exact reason shown to the operator. Run `node portability/compare.mjs` with no downloads.
+
 ## Contributors and sources
 
 [phantom755 on GitHub](https://github.com/phantom755) · [Hugging Face](https://huggingface.co/phantom755) is the sole human entrant, who chose to enter and authorized the hardware, download and publication. OpenAI Codex designed and implemented the workflow, authored the synthetic fixtures and reference answers, ran the local experiments and tests, exercised the UI, and prepared the screenshots, documentation and submission. Local Spark made the recorded choices. No other model decided the rows at runtime.
