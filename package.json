@@ -1,0 +1,18 @@
+{
+  "name": "badgeproof",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Review corrected name badges using local Spark, exact source text and the real glyph outlines.",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "test": "node --test test.mjs",
+    "run": "node run.mjs",
+    "audit": "node audit.mjs"
+  },
+  "dependencies": {
+    "fontkit": "3.1.1"
+  }
+}
