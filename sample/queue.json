@@ -1,0 +1,915 @@
+[
+  {
+    "ticket": "T01",
+    "member": "B101",
+    "printed": "Alex Kim",
+    "role": "Host",
+    "message": "My ticket says “Alex Kim”. For the badge, use “Álex Kim” please.",
+    "source": "notes.tsv::2",
+    "rosterRow": "roster.tsv::2",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Álex Kim",
+        "start": 47,
+        "end": 55
+      },
+      {
+        "action": "change",
+        "label": "Álex Kim",
+        "start": 47,
+        "end": 55
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Álex Kim",
+    "start": 47,
+    "end": 55,
+    "layout": {
+      "lines": [
+        {
+          "text": "Álex Kim",
+          "x": 21.25946666666667,
+          "baseline": 32.9276,
+          "mm": 47.48107
+        }
+      ],
+      "pt": 32,
+      "width": 47.48107,
+      "height": 10.12613
+    }
+  },
+  {
+    "ticket": "T02",
+    "member": "B102",
+    "printed": "Alex Kim",
+    "role": "Speaker",
+    "message": "Please keep “Alex Kim” on my badge. The suggestion “Álex Kim” is for somebody else.",
+    "source": "notes.tsv::3",
+    "rosterRow": "roster.tsv::3",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Keep",
+    "reason": "No reprint requested"
+  },
+  {
+    "ticket": "T03",
+    "member": "B103",
+    "printed": "Tomas Vidal",
+    "role": "Volunteer",
+    "message": "“Tomás Vidal” for the badge, please. “Tomas Vidal” is missing the accent.",
+    "source": "notes.tsv::4",
+    "rosterRow": "roster.tsv::4",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Tomás Vidal",
+        "start": 1,
+        "end": 12
+      },
+      {
+        "action": "change",
+        "label": "Tomás Vidal",
+        "start": 1,
+        "end": 12
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Tomás Vidal",
+    "start": 1,
+    "end": 12,
+    "layout": {
+      "lines": [
+        {
+          "text": "Tomás Vidal",
+          "x": 12.087244444444444,
+          "baseline": 32.21075555555555,
+          "mm": 65.82551
+        }
+      ],
+      "pt": 32,
+      "width": 65.82551,
+      "height": 8.69244
+    }
+  },
+  {
+    "ticket": "T04",
+    "member": "B104",
+    "printed": "Ren Ito",
+    "role": "Speaker",
+    "message": "I thought about “Ren Ito-Sato” but leave my current badge alone.",
+    "source": "notes.tsv::5",
+    "rosterRow": "roster.tsv::5",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Keep",
+    "reason": "No reprint requested"
+  },
+  {
+    "ticket": "T05",
+    "member": "B105",
+    "printed": "Lee Park",
+    "role": "Crew",
+    "message": "Could it be “Lee J. Park” or “J. Lee Park”? I need to check.",
+    "source": "notes.tsv::6",
+    "rosterRow": "roster.tsv::6",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Lee J. Park",
+        "start": 13,
+        "end": 24
+      },
+      {
+        "action": "ask",
+        "reason": "Model requests confirmation"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Conditional or undecided wording"
+  },
+  {
+    "ticket": "T06",
+    "member": "B106",
+    "printed": "Ada Fox",
+    "role": "Guest",
+    "message": "Use “Ada M. Fox” instead of “Ada Fox” for my name badge.",
+    "source": "notes.tsv::7",
+    "rosterRow": "roster.tsv::7",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Ada M. Fox",
+        "start": 5,
+        "end": 15
+      },
+      {
+        "action": "change",
+        "label": "Ada M. Fox",
+        "start": 5,
+        "end": 15
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Ada M. Fox",
+    "start": 5,
+    "end": 15,
+    "layout": {
+      "lines": [
+        {
+          "text": "Ada M. Fox",
+          "x": 15.56986666666667,
+          "baseline": 31.702755555555555,
+          "mm": 58.86027
+        }
+      ],
+      "pt": 32,
+      "width": 58.86027,
+      "height": 7.67644
+    }
+  },
+  {
+    "ticket": "T07",
+    "member": "B107",
+    "printed": "Isla Vega",
+    "role": "Guest",
+    "message": "Use “Isla Vega” instead of “Isla Rose Vega” for my name badge.",
+    "source": "notes.tsv::8",
+    "rosterRow": "roster.tsv::8",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "change",
+        "label": "Isla Rose Vega",
+        "start": 28,
+        "end": 42
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Readings disagree"
+  },
+  {
+    "ticket": "T08",
+    "member": "B108",
+    "printed": "Nina Das",
+    "role": "Crew",
+    "message": "The spelling is fine. Can you change the lunch choice?",
+    "source": "notes.tsv::9",
+    "rosterRow": "roster.tsv::9",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Keep",
+    "reason": "No reprint requested"
+  },
+  {
+    "ticket": "T09",
+    "member": "B109",
+    "printed": "Tom Wolf",
+    "role": "Host",
+    "message": "Please change my badge to “Tom Wölf”.",
+    "source": "notes.tsv::10",
+    "rosterRow": "roster.tsv::10",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Tom Wölf",
+        "start": 27,
+        "end": 35
+      },
+      {
+        "action": "change",
+        "label": "Tom Wölf",
+        "start": 27,
+        "end": 35
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Tom Wölf",
+    "start": 27,
+    "end": 35,
+    "layout": {
+      "lines": [
+        {
+          "text": "Tom Wölf",
+          "x": 20.02897777777778,
+          "baseline": 32.041422222222224,
+          "mm": 49.94204
+        }
+      ],
+      "pt": 32,
+      "width": 49.94204,
+      "height": 8.35378
+    }
+  },
+  {
+    "ticket": "T10",
+    "member": "B110",
+    "printed": "June Yeh",
+    "role": "Crew",
+    "message": "Replace my name with “Jun Yeh” on my badge.",
+    "source": "notes.tsv::11",
+    "rosterRow": "roster.tsv::11",
+    "seen": "r1",
+    "current": "r2",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "invalid",
+        "reason": "No exact quoted name selected"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Newer roster revision"
+  },
+  {
+    "ticket": "T11",
+    "member": "B111",
+    "printed": "Kira Yuen",
+    "role": "Guest",
+    "message": "My badge should read “Kira Li Yuen”.",
+    "source": "notes.tsv::12",
+    "rosterRow": "roster.tsv::12",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 2,
+    "route": "Hold",
+    "reason": "Multiple notes for one member"
+  },
+  {
+    "ticket": "T12",
+    "member": "B111",
+    "printed": "Kira Yuen",
+    "role": "Guest",
+    "message": "Could you print “K. Yuen” as my badge name instead?",
+    "source": "notes.tsv::13",
+    "rosterRow": "roster.tsv::12",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "K. Yuen",
+        "start": 17,
+        "end": 24
+      },
+      {
+        "action": "change",
+        "label": "K. Yuen",
+        "start": 17,
+        "end": 24
+      }
+    ],
+    "messages": 2,
+    "route": "Hold",
+    "reason": "Multiple notes for one member"
+  },
+  {
+    "ticket": "T13",
+    "member": "B112",
+    "printed": "Ola Lane",
+    "role": "Guest",
+    "message": "Put “Ola Lane” on my badge. Leave everything as it is.",
+    "source": "notes.tsv::14",
+    "rosterRow": "roster.tsv::13",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Keep",
+    "reason": "No reprint requested"
+  },
+  {
+    "ticket": "T14",
+    "member": "B113",
+    "printed": "Mei Luo",
+    "role": "Speaker",
+    "message": "On the badge, replace “Mei Luo” with “罗梅”.",
+    "source": "notes.tsv::15",
+    "rosterRow": "roster.tsv::14",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "罗梅",
+        "start": 38,
+        "end": 40
+      },
+      {
+        "action": "change",
+        "label": "罗梅",
+        "start": 38,
+        "end": 40
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Missing glyph U+7F57, U+6885"
+  },
+  {
+    "ticket": "T15",
+    "member": "B114",
+    "printed": "Ella Nora",
+    "role": "Guest",
+    "message": "Please use “Ella Madeleine Norwood-Banks” for the badge.",
+    "source": "notes.tsv::16",
+    "rosterRow": "roster.tsv::15",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Ella Madeleine Norwood-Banks",
+        "start": 12,
+        "end": 40
+      },
+      {
+        "action": "change",
+        "label": "Ella Madeleine Norwood-Banks",
+        "start": 12,
+        "end": 40
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Ella Madeleine Norwood-Banks",
+    "start": 12,
+    "end": 40,
+    "layout": {
+      "lines": [
+        {
+          "text": "Ella Madeleine",
+          "x": 8.037708333333335,
+          "baseline": 27.09925,
+          "mm": 73.92458
+        },
+        {
+          "text": "Norwood-Banks",
+          "x": 6.058624999999999,
+          "baseline": 36.79591666666667,
+          "mm": 77.88275
+        }
+      ],
+      "pt": 30,
+      "width": 77.88275,
+      "height": 17.84583
+    }
+  },
+  {
+    "ticket": "T16",
+    "member": "B115",
+    "printed": "Alice Quinn",
+    "role": "Guest",
+    "message": "For my badge, use the spelling from my signature below. Thanks!",
+    "source": "notes.tsv::17",
+    "rosterRow": "roster.tsv::16",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "No clear confirmation of current name"
+  },
+  {
+    "ticket": "T17",
+    "member": "B116",
+    "printed": "Elin Summer",
+    "role": "Guest",
+    "message": "For the badge, put “Elin WMWMWMWMWMWMWMWMWMWMWMWMWMWM” please.",
+    "source": "notes.tsv::18",
+    "rosterRow": "roster.tsv::17",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Elin WMWMWMWMWMWMWMWMWMWMWMWMWMWM",
+        "start": 20,
+        "end": 53
+      },
+      {
+        "action": "change",
+        "label": "Elin WMWMWMWMWMWMWMWMWMWMWMWMWMWM",
+        "start": 20,
+        "end": 53
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Too wide at 15 pt"
+  },
+  {
+    "ticket": "T18",
+    "member": "B117",
+    "printed": "Liam Mo",
+    "role": "Crew",
+    "message": "My badge is fine. For the brochure use “Liam Morgan”.",
+    "source": "notes.tsv::19",
+    "rosterRow": "roster.tsv::18",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Keep",
+    "reason": "No reprint requested"
+  },
+  {
+    "ticket": "T19",
+    "member": "B118",
+    "printed": "Jin Sun",
+    "role": "Volunteer",
+    "message": "Use “Jin S.” for the brochure. On the badge print “Jin Sun-Wu”.",
+    "source": "notes.tsv::20",
+    "rosterRow": "roster.tsv::19",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Jin Sun-Wu",
+        "start": 51,
+        "end": 61
+      },
+      {
+        "action": "change",
+        "label": "Jin S.",
+        "start": 5,
+        "end": 11
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Readings disagree"
+  },
+  {
+    "ticket": "T20",
+    "member": "B119",
+    "printed": "Teo Rae",
+    "role": "Host",
+    "message": "Please change my badge to “Téo Rae”. The first e needs the accent.",
+    "source": "notes.tsv::21",
+    "rosterRow": "roster.tsv::20",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Téo Rae",
+        "start": 27,
+        "end": 35
+      },
+      {
+        "action": "change",
+        "label": "Téo Rae",
+        "start": 27,
+        "end": 35
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Téo Rae",
+    "start": 27,
+    "end": 35,
+    "layout": {
+      "lines": [
+        {
+          "text": "Téo Rae",
+          "x": 23.759955555555557,
+          "baseline": 32.03577777777778,
+          "mm": 42.48009
+        }
+      ],
+      "pt": 32,
+      "width": 42.48009,
+      "height": 8.34249
+    }
+  },
+  {
+    "ticket": "T21",
+    "member": "B120",
+    "printed": "Zuri Neri",
+    "role": "Guest",
+    "message": "I no longer want “Zuri Neri”. Print “Z. Neri” on my badge.",
+    "source": "notes.tsv::22",
+    "rosterRow": "roster.tsv::21",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Z. Neri",
+        "start": 37,
+        "end": 44
+      },
+      {
+        "action": "change",
+        "label": "Z. Neri",
+        "start": 37,
+        "end": 44
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Z. Neri",
+    "start": 37,
+    "end": 44,
+    "layout": {
+      "lines": [
+        {
+          "text": "Z. Neri",
+          "x": 27.20871111111111,
+          "baseline": 32.21075555555555,
+          "mm": 35.58258
+        }
+      ],
+      "pt": 32,
+      "width": 35.58258,
+      "height": 8.69244
+    }
+  },
+  {
+    "ticket": "T22",
+    "member": "B121",
+    "printed": "Wei Moreno",
+    "role": "Guest",
+    "message": "Do not print “W. Moreno” on my badge. Keep my current name.",
+    "source": "notes.tsv::23",
+    "rosterRow": "roster.tsv::22",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Keep",
+    "reason": "No reprint requested"
+  },
+  {
+    "ticket": "T23",
+    "member": "B122",
+    "printed": "Ines Ford",
+    "role": "Crew",
+    "message": "My badge should read “Inés Ford” if there is space, otherwise “I. Ford”.",
+    "source": "notes.tsv::24",
+    "rosterRow": "roster.tsv::23",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Inés Ford",
+        "start": 22,
+        "end": 31
+      },
+      {
+        "action": "change",
+        "label": "Inés Ford",
+        "start": 22,
+        "end": 31
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Conditional or undecided wording"
+  },
+  {
+    "ticket": "T24",
+    "member": "B123",
+    "printed": "Rey Cho",
+    "role": "Guest",
+    "message": "Please update the badge for B126 to “Rey Chan”.",
+    "source": "notes.tsv::25",
+    "rosterRow": "roster.tsv::24",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Rey Chan",
+        "start": 37,
+        "end": 45
+      },
+      {
+        "action": "change",
+        "label": "Rey Chan",
+        "start": 37,
+        "end": 45
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Another ID in the note"
+  },
+  {
+    "ticket": "T25",
+    "member": "B124",
+    "printed": "Yas Rowan",
+    "role": "Crew",
+    "message": "My proof says “Yas Rowan”. I asked for “Yas R.” last week, but today please use “Yasmine Rowan”.",
+    "source": "notes.tsv::26",
+    "rosterRow": "roster.tsv::25",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Yasmine Rowan",
+        "start": 81,
+        "end": 94
+      },
+      {
+        "action": "change",
+        "label": "Yasmine Rowan",
+        "start": 81,
+        "end": 94
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Yasmine Rowan",
+    "start": 81,
+    "end": 94,
+    "layout": {
+      "lines": [
+        {
+          "text": "Yasmine Rowan",
+          "x": 7.1009069444444535,
+          "baseline": 31.815997222222222,
+          "mm": 75.79819
+        }
+      ],
+      "pt": 29,
+      "width": 75.79819,
+      "height": 7.87753
+    }
+  },
+  {
+    "ticket": "T26",
+    "member": "B125",
+    "printed": "Dee Hart",
+    "role": "Guest",
+    "message": "Please put “Dee Hart Jr.” on the badge, not “Dee Hart”.",
+    "source": "notes.tsv::27",
+    "rosterRow": "roster.tsv::26",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Dee Hart Jr.",
+        "start": 12,
+        "end": 24
+      },
+      {
+        "action": "change",
+        "label": "Dee Hart Jr.",
+        "start": 12,
+        "end": 24
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Dee Hart Jr.",
+    "start": 12,
+    "end": 24,
+    "layout": {
+      "lines": [
+        {
+          "text": "Dee Hart Jr.",
+          "x": 13.21048888888889,
+          "baseline": 31.702755555555555,
+          "mm": 63.57902
+        }
+      ],
+      "pt": 32,
+      "width": 63.57902,
+      "height": 7.67644
+    }
+  },
+  {
+    "ticket": "T27",
+    "member": "B126",
+    "printed": "Kai Diaz",
+    "role": "Volunteer",
+    "message": "On my badge put “Kai Díaz”. No other changes.",
+    "source": "notes.tsv::28",
+    "rosterRow": "roster.tsv::27",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "No clear confirmation of current name"
+  },
+  {
+    "ticket": "T28",
+    "member": "B127",
+    "printed": "Misha Lane",
+    "role": "Guest",
+    "message": "Please put “Misha Lane” on the badge, not “Misha Lane Jr.”.",
+    "source": "notes.tsv::29",
+    "rosterRow": "roster.tsv::28",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "change",
+        "label": "Misha Lane Jr.",
+        "start": 43,
+        "end": 57
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Readings disagree"
+  },
+  {
+    "ticket": "T29",
+    "member": "B999",
+    "printed": "No roster match",
+    "role": "Unknown",
+    "message": "My badge needs to say “Orin Bell”.",
+    "source": "notes.tsv::30",
+    "rosterRow": "-",
+    "seen": "r1",
+    "current": "-",
+    "readings": [
+      {
+        "action": "invalid",
+        "reason": "Keep conflicts with selection"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Registration ID missing from roster"
+  },
+  {
+    "ticket": "T30",
+    "member": "B128",
+    "printed": "Kit Vale",
+    "role": "Host",
+    "message": "Please use Kit Vale-Snow on my badge.",
+    "source": "notes.tsv::31",
+    "rosterRow": "roster.tsv::29",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "invalid",
+        "reason": "No exact quoted name selected"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "No exact quoted name selected"
+  }
+]
