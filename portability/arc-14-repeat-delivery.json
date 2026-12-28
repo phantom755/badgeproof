@@ -1,0 +1,281 @@
+{
+  "receipts": [
+    {
+      "operation": "edge-tables.inspect",
+      "authorized": [
+        [
+          "read",
+          "roster.tsv"
+        ]
+      ],
+      "parameters": {
+        "file": "roster.tsv",
+        "offset": 0
+      },
+      "inputs": [
+        {
+          "name": "roster.tsv",
+          "sha256": "24ae063563013ebe5648348acf3de2bf7c433c175b48980d1520dca315d4a2cb"
+        }
+      ],
+      "outputs": [],
+      "executor": [
+        {
+          "name": "operations.json",
+          "sha256": "395d671450ca3f512080e7bfc3e71e271e19089db48221b09fc547f0e3285917"
+        },
+        {
+          "name": "tables.py",
+          "sha256": "5b0a47d6f166297a23f8ce59bd13adf068849c05fe45bc13e434d5c5c8ed959a"
+        },
+        {
+          "name": "execute.py",
+          "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+        },
+        {
+          "name": "tabular.py",
+          "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+        }
+      ]
+    },
+    {
+      "operation": "edge-tables.inspect",
+      "authorized": [
+        [
+          "read",
+          "notes.tsv"
+        ]
+      ],
+      "parameters": {
+        "file": "notes.tsv",
+        "offset": 0
+      },
+      "inputs": [
+        {
+          "name": "notes.tsv",
+          "sha256": "a3ee48caba8488cfdda57f3b7c1884bf842ab8838efb6b12f825bae481a953a9"
+        }
+      ],
+      "outputs": [],
+      "executor": [
+        {
+          "name": "operations.json",
+          "sha256": "395d671450ca3f512080e7bfc3e71e271e19089db48221b09fc547f0e3285917"
+        },
+        {
+          "name": "tables.py",
+          "sha256": "5b0a47d6f166297a23f8ce59bd13adf068849c05fe45bc13e434d5c5c8ed959a"
+        },
+        {
+          "name": "execute.py",
+          "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+        },
+        {
+          "name": "tabular.py",
+          "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+        }
+      ]
+    },
+    {
+      "operation": "edge-tables.excel",
+      "authorized": [
+        [
+          "read",
+          "ledger.tsv"
+        ],
+        [
+          "read",
+          "evidence.tsv"
+        ],
+        [
+          "write",
+          "review.xlsx"
+        ]
+      ],
+      "parameters": {
+        "output": "review.xlsx",
+        "data": [
+          "ledger.tsv",
+          "evidence.tsv"
+        ],
+        "spec": "## Queue\n\n```sql\nSELECT * EXCLUDE (_source) FROM ledger ORDER BY Seq\n```\n\n## Source\n\n```sql\nSELECT * EXCLUDE (_source) FROM evidence ORDER BY Seq\n```"
+      },
+      "inputs": [
+        {
+          "name": "ledger.tsv",
+          "sha256": "4bbe5b0f3e682ea7e6173fcb05181bbd063e99541a9c28b83ce0e79fd57ef841"
+        },
+        {
+          "name": "evidence.tsv",
+          "sha256": "9209a981c79e0fb0e8cce028af9efceac82282e7fa6b6a925318ba47912ef241"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "review.xlsx",
+          "sha256": "843ceb35296430581e188bf186e8bbbbe72df8dd88a69acec8cc8788641cb9c7"
+        }
+      ],
+      "executor": [
+        {
+          "name": "operations.json",
+          "sha256": "395d671450ca3f512080e7bfc3e71e271e19089db48221b09fc547f0e3285917"
+        },
+        {
+          "name": "excel.py",
+          "sha256": "b09318e9ff0a8dafbe3363b3241310a5450ca0ee4156435fd40eb07512f47dac"
+        },
+        {
+          "name": "execute.py",
+          "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+        },
+        {
+          "name": "tabular.py",
+          "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+        }
+      ]
+    },
+    {
+      "operation": "edge-workbook.query",
+      "authorized": [
+        [
+          "read",
+          "review.xlsx"
+        ]
+      ],
+      "parameters": {
+        "file": "review.xlsx",
+        "query": "SELECT text, COUNT(*) FROM cells WHERE sheet = 'Queue' AND col = 'D' AND row > 1 GROUP BY text ORDER BY text"
+      },
+      "inputs": [
+        {
+          "name": "review.xlsx",
+          "sha256": "843ceb35296430581e188bf186e8bbbbe72df8dd88a69acec8cc8788641cb9c7"
+        }
+      ],
+      "outputs": [],
+      "executor": [
+        {
+          "name": "operations.json",
+          "sha256": "d5fd06d1591c30feec34a8fb0201ac933401d5a671a6b40cc129ac053435b1de"
+        },
+        {
+          "name": "workbook.py",
+          "sha256": "ec3c8088ae51dfb4066a48e0cb3fc2396383eb77534cc0d0497393c999597be2"
+        },
+        {
+          "name": "execute.py",
+          "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+        },
+        {
+          "name": "tabular.py",
+          "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+        }
+      ]
+    },
+    {
+      "operation": "edge-tables.inspect",
+      "authorized": [
+        [
+          "read",
+          "review.xlsx"
+        ]
+      ],
+      "parameters": {
+        "file": "review.xlsx",
+        "sheet": "Queue",
+        "offset": 0
+      },
+      "inputs": [
+        {
+          "name": "review.xlsx",
+          "sha256": "843ceb35296430581e188bf186e8bbbbe72df8dd88a69acec8cc8788641cb9c7"
+        }
+      ],
+      "outputs": [],
+      "executor": [
+        {
+          "name": "operations.json",
+          "sha256": "395d671450ca3f512080e7bfc3e71e271e19089db48221b09fc547f0e3285917"
+        },
+        {
+          "name": "tables.py",
+          "sha256": "5b0a47d6f166297a23f8ce59bd13adf068849c05fe45bc13e434d5c5c8ed959a"
+        },
+        {
+          "name": "execute.py",
+          "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+        },
+        {
+          "name": "tabular.py",
+          "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+        }
+      ]
+    },
+    {
+      "operation": "edge-tables.inspect",
+      "authorized": [
+        [
+          "read",
+          "review.xlsx"
+        ]
+      ],
+      "parameters": {
+        "file": "review.xlsx",
+        "sheet": "Source",
+        "offset": 0
+      },
+      "inputs": [
+        {
+          "name": "review.xlsx",
+          "sha256": "843ceb35296430581e188bf186e8bbbbe72df8dd88a69acec8cc8788641cb9c7"
+        }
+      ],
+      "outputs": [],
+      "executor": [
+        {
+          "name": "operations.json",
+          "sha256": "395d671450ca3f512080e7bfc3e71e271e19089db48221b09fc547f0e3285917"
+        },
+        {
+          "name": "tables.py",
+          "sha256": "5b0a47d6f166297a23f8ce59bd13adf068849c05fe45bc13e434d5c5c8ed959a"
+        },
+        {
+          "name": "execute.py",
+          "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+        },
+        {
+          "name": "tabular.py",
+          "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+        }
+      ]
+    }
+  ],
+  "workbook": {
+    "sheets": [
+      "Queue",
+      "Source"
+    ],
+    "formulas": 0,
+    "counts": {
+      "Hold": 8,
+      "Keep": 3,
+      "Proof": 3
+    },
+    "damagedControl": "review.xlsx is corrupt or cannot be opened.",
+    "sha256": "843ceb35296430581e188bf186e8bbbbe72df8dd88a69acec8cc8788641cb9c7"
+  },
+  "fontDigest": "5a3b0c8cc8ca545155150b4512a1fa248298df121c50d6557e651e61fbdab92f",
+  "digests": {
+    "review.html": "1c300c90c57da5dba76e168eaee06c5aeda40a4c8ef82227a0ced4c22e1c8598",
+    "roster.tsv": "24ae063563013ebe5648348acf3de2bf7c433c175b48980d1520dca315d4a2cb",
+    "notes.tsv": "a3ee48caba8488cfdda57f3b7c1884bf842ab8838efb6b12f825bae481a953a9",
+    "ledger.tsv": "4bbe5b0f3e682ea7e6173fcb05181bbd063e99541a9c28b83ce0e79fd57ef841",
+    "evidence.tsv": "9209a981c79e0fb0e8cce028af9efceac82282e7fa6b6a925318ba47912ef241",
+    "review.xlsx": "843ceb35296430581e188bf186e8bbbbe72df8dd88a69acec8cc8788641cb9c7",
+    "queue.json": "b2506bac4c328c95120da012e40713242d5ec264504fbc66cd231f4015ae58f9",
+    "trace.json": "a08763743e78f79cb5129d120062ca3cb88e1e86947df46a736d82b230781900"
+  },
+  "completed": "2026-12-28T23:28:53.198Z"
+}

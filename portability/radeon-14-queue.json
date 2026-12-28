@@ -1,0 +1,390 @@
+[
+  {
+    "ticket": "T201",
+    "member": "B201",
+    "printed": "Dana Elor",
+    "role": "Host",
+    "message": "For the badges I’m “Dana El-Or” with the hyphen. Thank you!",
+    "source": "notes.tsv::2",
+    "rosterRow": "roster.tsv::2",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "invalid",
+        "reason": "Option outside this note"
+      },
+      {
+        "action": "invalid",
+        "reason": "Option outside this note"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Option outside this note"
+  },
+  {
+    "ticket": "T202",
+    "member": "B202",
+    "printed": "Noor Kahn",
+    "role": "Guest",
+    "message": "Your schedule already has “Noor Khan”. Could you match my badge to that spelling?",
+    "source": "notes.tsv::3",
+    "rosterRow": "roster.tsv::3",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "No clear confirmation of current name"
+  },
+  {
+    "ticket": "T203",
+    "member": "B203",
+    "printed": "Sara Pine",
+    "role": "Crew",
+    "message": "I’m the one with no h. Leave my badge as “Sara Pine”.",
+    "source": "notes.tsv::4",
+    "rosterRow": "roster.tsv::4",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Keep",
+    "reason": "No reprint requested"
+  },
+  {
+    "ticket": "T204",
+    "member": "B204",
+    "printed": "Sara Pine",
+    "role": "Guest",
+    "message": "The old draft “Sara Pine” dropped an h. On my badge I need “Sarah Pine”.",
+    "source": "notes.tsv::5",
+    "rosterRow": "roster.tsv::5",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Sarah Pine",
+        "start": 60,
+        "end": 70
+      },
+      {
+        "action": "change",
+        "label": "Sarah Pine",
+        "start": 60,
+        "end": 70
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Sarah Pine",
+    "start": 60,
+    "end": 70,
+    "layout": {
+      "lines": [
+        {
+          "text": "Sarah Pine",
+          "x": 16.51248888888889,
+          "baseline": 32.21075555555555,
+          "mm": 56.97502
+        }
+      ],
+      "pt": 32,
+      "width": 56.97502,
+      "height": 8.69244
+    }
+  },
+  {
+    "ticket": "T205",
+    "member": "B205",
+    "printed": "Jack Keene",
+    "role": "Guest",
+    "message": "My badge is fine. The typo is on the website where it says “Jax Keene”.",
+    "source": "notes.tsv::6",
+    "rosterRow": "roster.tsv::6",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Keep",
+    "reason": "No reprint requested"
+  },
+  {
+    "ticket": "T206",
+    "member": "B206",
+    "printed": "Lisa Tan",
+    "role": "Guest",
+    "message": "If you still have room for a long name, could I use “Elisabeth Tan”?",
+    "source": "notes.tsv::7",
+    "rosterRow": "roster.tsv::7",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Elisabeth Tan",
+        "start": 53,
+        "end": 66
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Conditional or undecided wording"
+  },
+  {
+    "ticket": "T207",
+    "member": "B207",
+    "printed": "Rue Felix",
+    "role": "Speaker",
+    "message": "Please fix “Rue Felix” on the badge. It should read “Rue Félix”.",
+    "source": "notes.tsv::8",
+    "rosterRow": "roster.tsv::8",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Rue Félix",
+        "start": 53,
+        "end": 62
+      },
+      {
+        "action": "change",
+        "label": "Rue Félix",
+        "start": 53,
+        "end": 62
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Rue Félix",
+    "start": 53,
+    "end": 62,
+    "layout": {
+      "lines": [
+        {
+          "text": "Rue Félix",
+          "x": 20.52568888888889,
+          "baseline": 32.21075555555555,
+          "mm": 48.94862
+        }
+      ],
+      "pt": 32,
+      "width": 48.94862,
+      "height": 8.69244
+    }
+  },
+  {
+    "ticket": "T208",
+    "member": "B208",
+    "printed": "Lee Vera",
+    "role": "Host",
+    "message": "For the badge change me to “李薇”.",
+    "source": "notes.tsv::9",
+    "rosterRow": "roster.tsv::9",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "李薇",
+        "start": 28,
+        "end": 30
+      },
+      {
+        "action": "change",
+        "label": "李薇",
+        "start": 28,
+        "end": 30
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Missing glyph U+674E, U+8587"
+  },
+  {
+    "ticket": "T209",
+    "member": "B209",
+    "printed": "Ona Reed",
+    "role": "Guest",
+    "message": "For the invoice use “Ona M. Reed”. For my badge keep “Ona Reed”.",
+    "source": "notes.tsv::10",
+    "rosterRow": "roster.tsv::10",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Keep",
+    "reason": "No reprint requested"
+  },
+  {
+    "ticket": "T210",
+    "member": "B210",
+    "printed": "Hana Lima",
+    "role": "Guest",
+    "message": "Put “Hana L.” on my badge, please.",
+    "source": "notes.tsv::11",
+    "rosterRow": "roster.tsv::11",
+    "seen": "r1",
+    "current": "r3",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Newer roster revision"
+  },
+  {
+    "ticket": "T211",
+    "member": "B211",
+    "printed": "Akira Mills",
+    "role": "Volunteer",
+    "message": "Make the badge match my latest registration form, please.",
+    "source": "notes.tsv::12",
+    "rosterRow": "roster.tsv::12",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "No clear confirmation of current name"
+  },
+  {
+    "ticket": "T212",
+    "member": "B212",
+    "printed": "Lola Nunez",
+    "role": "Guest",
+    "message": "I typed “Lola Núñez” earlier, and that's right. Use it on my badge.",
+    "source": "notes.tsv::13",
+    "rosterRow": "roster.tsv::13",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "keep"
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "No clear confirmation of current name"
+  },
+  {
+    "ticket": "T213",
+    "member": "B213",
+    "printed": "Cory Van",
+    "role": "Guest",
+    "message": "On the badge replace “Cory Van” with “Cory Vann”.",
+    "source": "notes.tsv::14",
+    "rosterRow": "roster.tsv::14",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "change",
+        "label": "Cory Vann",
+        "start": 38,
+        "end": 47
+      },
+      {
+        "action": "change",
+        "label": "Cory Vann",
+        "start": 38,
+        "end": 47
+      }
+    ],
+    "messages": 1,
+    "route": "Proof",
+    "reason": "Check spelling before export",
+    "label": "Cory Vann",
+    "start": 38,
+    "end": 47,
+    "layout": {
+      "lines": [
+        {
+          "text": "Cory Vann",
+          "x": 18.019555555555556,
+          "baseline": 30.929466666666663,
+          "mm": 53.96089
+        }
+      ],
+      "pt": 32,
+      "width": 53.96089,
+      "height": 9.49396
+    }
+  },
+  {
+    "ticket": "T214",
+    "member": "B214",
+    "printed": "Cory Van",
+    "role": "Crew",
+    "message": "On the badge replace “Cory Vann” with “Cory Van”.",
+    "source": "notes.tsv::15",
+    "rosterRow": "roster.tsv::15",
+    "seen": "r1",
+    "current": "r1",
+    "readings": [
+      {
+        "action": "keep"
+      },
+      {
+        "action": "change",
+        "label": "Cory Vann",
+        "start": 22,
+        "end": 31
+      }
+    ],
+    "messages": 1,
+    "route": "Hold",
+    "reason": "Readings disagree"
+  }
+]

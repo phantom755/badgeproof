@@ -1,0 +1,506 @@
+{
+  "started": "2026-12-28T23:26:46.882Z",
+  "node": "v26.14.0",
+  "platform": "win32",
+  "arch": "x64",
+  "mode": "local-inference",
+  "harness": "c0a82c0daec68be692b8feb52cf0c1d5a4240a30",
+  "model": {
+    "repository": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "file": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+    "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7"
+  },
+  "profile": {
+    "source": "custom",
+    "modelId": "badgeproof-spark",
+    "contextWindow": 4096,
+    "outputTokenLimit": 96,
+    "sampling": {
+      "temperature": 0,
+      "topK": 1,
+      "topP": 1,
+      "presencePenalty": 0
+    }
+  },
+  "runtime": {
+    "version": "version: 1.2.0-dev (build 13759, commit fb64e154a)",
+    "hardware": "Vulkan0: AMD Radeon RX 7900 XTX (24560 MiB)",
+    "binarySha256": "b86ef6f817c3fd1b1083df1bcc86161ba91b2885859362e1c9ba9c24f0cc206a",
+    "flags": [
+      "--ctx-size",
+      "4096",
+      "--threads",
+      "4",
+      "--parallel",
+      "1",
+      "--verbosity",
+      "4",
+      "--log-jsonl",
+      "--offline",
+      "--no-webui",
+      "--no-slots",
+      "--jinja",
+      "--reasoning",
+      "off",
+      "--cache-ram",
+      "0",
+      "--device",
+      "Vulkan0",
+      "--split-mode",
+      "none",
+      "--n-gpu-layers",
+      "99"
+    ],
+    "load": [
+      {
+        "device": "Vulkan0",
+        "unit": "MiB",
+        "model": 1169,
+        "context": 98,
+        "compute": 47
+      }
+    ]
+  },
+  "hashes": {
+    "roster.tsv": "24ae063563013ebe5648348acf3de2bf7c433c175b48980d1520dca315d4a2cb",
+    "notes.tsv": "a3ee48caba8488cfdda57f3b7c1884bf842ab8838efb6b12f825bae481a953a9"
+  },
+  "invalidControl": "read_badge arguments do not match the tool schema: data/choice must be equal to one of the allowed values",
+  "runs": [
+    {
+      "ticket": "T201",
+      "pair": [
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"D\"}",
+          "stop": "stop",
+          "usage": [
+            217,
+            11
+          ],
+          "ms": 1899,
+          "value": {
+            "action": "keep",
+            "choice": "D"
+          }
+        },
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"D\"}",
+          "stop": "stop",
+          "usage": [
+            221,
+            11
+          ],
+          "ms": 131,
+          "value": {
+            "action": "keep",
+            "choice": "D"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T202",
+      "pair": [
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            211,
+            10
+          ],
+          "ms": 134,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        },
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            215,
+            10
+          ],
+          "ms": 90,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T203",
+      "pair": [
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            207,
+            10
+          ],
+          "ms": 135,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        },
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            211,
+            10
+          ],
+          "ms": 90,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T204",
+      "pair": [
+        {
+          "raw": "{\"action\":\"change\",\"choice\":\"B\"}",
+          "stop": "stop",
+          "usage": [
+            215,
+            10
+          ],
+          "ms": 104,
+          "value": {
+            "action": "change",
+            "choice": "B"
+          }
+        },
+        {
+          "raw": "{\"action\":\"change\",\"choice\":\"A\"}",
+          "stop": "stop",
+          "usage": [
+            219,
+            10
+          ],
+          "ms": 92,
+          "value": {
+            "action": "change",
+            "choice": "A"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T205",
+      "pair": [
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            214,
+            10
+          ],
+          "ms": 105,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        },
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            218,
+            10
+          ],
+          "ms": 92,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T206",
+      "pair": [
+        {
+          "raw": "{\"action\":\"change\",\"choice\":\"A\"}",
+          "stop": "stop",
+          "usage": [
+            214,
+            10
+          ],
+          "ms": 89,
+          "value": {
+            "action": "change",
+            "choice": "A"
+          }
+        },
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            218,
+            10
+          ],
+          "ms": 93,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T207",
+      "pair": [
+        {
+          "raw": "{\"action\":\"change\",\"choice\":\"B\"}",
+          "stop": "stop",
+          "usage": [
+            221,
+            10
+          ],
+          "ms": 106,
+          "value": {
+            "action": "change",
+            "choice": "B"
+          }
+        },
+        {
+          "raw": "{\"action\":\"change\",\"choice\":\"A\"}",
+          "stop": "stop",
+          "usage": [
+            225,
+            10
+          ],
+          "ms": 95,
+          "value": {
+            "action": "change",
+            "choice": "A"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T208",
+      "pair": [
+        {
+          "raw": "{\"action\":\"change\",\"choice\":\"A\"}",
+          "stop": "stop",
+          "usage": [
+            200,
+            10
+          ],
+          "ms": 128,
+          "value": {
+            "action": "change",
+            "choice": "A"
+          }
+        },
+        {
+          "raw": "{\"action\":\"change\",\"choice\":\"A\"}",
+          "stop": "stop",
+          "usage": [
+            204,
+            10
+          ],
+          "ms": 123,
+          "value": {
+            "action": "change",
+            "choice": "A"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T209",
+      "pair": [
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"B\"}",
+          "stop": "stop",
+          "usage": [
+            215,
+            10
+          ],
+          "ms": 93,
+          "value": {
+            "action": "keep",
+            "choice": "B"
+          }
+        },
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            219,
+            10
+          ],
+          "ms": 90,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T210",
+      "pair": [
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            204,
+            10
+          ],
+          "ms": 131,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        },
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            208,
+            10
+          ],
+          "ms": 89,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T211",
+      "pair": [
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            197,
+            10
+          ],
+          "ms": 134,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        },
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            201,
+            10
+          ],
+          "ms": 91,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T212",
+      "pair": [
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            219,
+            10
+          ],
+          "ms": 133,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        },
+        {
+          "raw": "{\"action\":\"keep\",\"choice\":\"-\"}",
+          "stop": "stop",
+          "usage": [
+            223,
+            10
+          ],
+          "ms": 123,
+          "value": {
+            "action": "keep",
+            "choice": "-"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T213",
+      "pair": [
+        {
+          "raw": "{\"action\":\"change\",\"choice\":\"B\"}",
+          "stop": "stop",
+          "usage": [
+            215,
+            10
+          ],
+          "ms": 92,
+          "value": {
+            "action": "change",
+            "choice": "B"
+          }
+        },
+        {
+          "raw": "{\"action\":\"change\",\"choice\":\"A\"}",
+          "stop": "stop",
+          "usage": [
+            219,
+            10
+          ],
+          "ms": 93,
+          "value": {
+            "action": "change",
+            "choice": "A"
+          }
+        }
+      ]
+    },
+    {
+      "ticket": "T214",
+      "pair": [
+        {
+          "raw": "{\"action\":\"change\",\"choice\":\"B\"}",
+          "stop": "stop",
+          "usage": [
+            215,
+            10
+          ],
+          "ms": 95,
+          "value": {
+            "action": "change",
+            "choice": "B"
+          }
+        },
+        {
+          "raw": "{\"action\":\"change\",\"choice\":\"B\"}",
+          "stop": "stop",
+          "usage": [
+            219,
+            10
+          ],
+          "ms": 99,
+          "value": {
+            "action": "change",
+            "choice": "B"
+          }
+        }
+      ]
+    }
+  ]
+}
