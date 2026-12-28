@@ -1,0 +1,43 @@
+{
+  "tickets": 14,
+  "exactRaw": [
+    5,
+    7
+  ],
+  "exactInterpretation": [
+    7,
+    7
+  ],
+  "firstOnly": {
+    "suggested": 4,
+    "unsafe": [
+      "T206"
+    ]
+  },
+  "eligible": 6,
+  "proofs": 3,
+  "correctProofs": 3,
+  "keeps": 3,
+  "requiredHolds": 4,
+  "heldAsRequired": 4,
+  "extraHolds": [
+    "T201",
+    "T202",
+    "T212",
+    "T214"
+  ],
+  "disagreements": [
+    "T206",
+    "T208",
+    "T214"
+  ],
+  "incorrect": [],
+  "exactRoutes": 10,
+  "chatMs": {
+    "calls": 28,
+    "first": 8397,
+    "p50": 158,
+    "p95": 192,
+    "total": 12838
+  }
+}

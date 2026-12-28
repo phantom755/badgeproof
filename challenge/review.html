@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="color-scheme" content="only light"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'"/>
+<title>Badgeproof · Field Lab</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:only light;--ink:#182e28;--muted:#5a6d65;--line:#d7dfd7;--lime:#c3ef99;--green:#185742;--paper:#fff}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.47 "Segoe UI",Arial,sans-serif;background:#f0f2ed}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;border-radius:7px;padding:8px 12px;font-weight:600}
+button:hover:enabled{background:#e5eee6}button:disabled{cursor:default;opacity:.49}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #4e93cc;outline-offset:-3px}
+h1,h2,h3,p,blockquote{margin:0}h2{font-size:22px;letter-spacing:-.7px;line-height:1.22}
+.wrap{width:min(1434px,95%);margin:auto}.row,.bar,h1,.search,.ticket,.reading,.pager,nav{display:flex;align-items:center}
+.row,.ticket,.reading{justify-content:space-between;gap:12px}
+header{background:#132e27;color:#fff}.bar{height:74px;gap:20px}
+h1{gap:11px;font-size:24px;font-weight:650;letter-spacing:-.85px}
+.event{border-left:1px solid #52655d;font-size:15px;padding:4px 0 4px 20px;color:#d9e6de}.push{flex:1}
+#details{color:#e4eee7;font-size:14px}#details:hover{background:#28483a}
+#sheet{font-size:15px;background:var(--lime);color:var(--ink);min-width:127px;padding:11px 16px;white-space:pre}
+#sheet:disabled{background:#2d493e;border:1px solid #587365;color:#d7eddf;opacity:1}
+main.wrap{display:grid;grid-template-columns:clamp(307px,27%,367px) minmax(0,1fr);gap:20px;margin:25px auto 16px}
+aside,article,dialog{border:1px solid var(--line);border-radius:15px;background:var(--paper);min-width:0}
+aside{display:flex;flex-direction:column;min-height:0;overflow:hidden;height:clamp(638px,calc(100vh - 175px),900px)}
+.head{padding:17px 19px 12px}.head span{color:var(--muted);font-size:16px;font-weight:500}
+#follow,.link{font-size:13px;padding:6px;color:var(--green)}
+nav{gap:1px;justify-content:space-between;padding:0 14px 10px}
+nav button{padding:7px 8px;font-size:13px;white-space:nowrap}nav button span{font-weight:400;opacity:.84}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:#1d4337;color:white}
+.search{margin:1px 16px 14px;padding:0 10px;color:#68776f;border:1px solid var(--line);border-radius:8px;background:#f7f9f6}
+.search input{width:100%;border:0;background:none;font-size:14px;padding:10px 7px;color:var(--ink)}
+#queue{overflow:auto;scrollbar-width:thin;border-top:1px solid var(--line)}
+.ticket{width:100%;text-align:left;border-bottom:1px solid #e1e8e0;border-radius:0;gap:13px;padding:14px 17px;min-height:74px}
+.ticket[aria-current=true],.ticket[aria-current=true]:hover{background:#e6f3e6;box-shadow:inset 4px 0 #1e6948}
+.names{display:grid;min-width:0;flex:1}.names b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.names small,.source,.short,.specs,.crumb,.pager span,footer{font-size:13px;color:var(--muted);font-weight:400}
+.names small{font-size:12.5px;margin-top:3px}.short,.source,.crumb,.specs,.pager span,pre{font-family:Consolas,"Liberation Mono",monospace}
+.tag,.added{display:inline-flex;align-items:center;gap:6px;font:600 12px "Segoe UI",Arial,sans-serif;letter-spacing:0;padding:5px 9px;border-radius:20px}
+.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.tag.Proof,.added{background:#d1efd9;color:#175c38}.tag.Keep{background:#e8edf2;color:#405878}.tag.Hold{background:#ffebcb;color:#88460e}
+article{padding:clamp(20px,2.25vw,35px);align-self:start}
+.crumb{display:flex;align-items:center;gap:16px;letter-spacing:.5px;font-weight:600;font-size:14px}
+.pager{gap:10px}.pager button,.secondary,#close{border:1px solid var(--line);background:white}
+.pager button{font-size:18px;line-height:1.3;padding:5px 10px}
+article h2{font-size:clamp(28px,2.9vw,43px);letter-spacing:-1.2px;margin:10px 0 4px;overflow-wrap:anywhere;font-weight:620}
+.sub{color:var(--muted)}.sub b{font-weight:600}
+.workbench{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:clamp(16px,2.4vw,45px);border-top:1px solid var(--line);padding:24px 0 21px;margin-top:22px}
+.section-title{font-size:12px;font-weight:700;line-height:1.4;letter-spacing:1.3px;text-transform:uppercase;color:#486359;margin:0 0 15px}
+.stage{background-color:#eaf0eb;background-image:radial-gradient(#bbcbc3 .75px,transparent .9px);background-size:11px 11px;padding:clamp(28px,3.1vw,48px) 8%;border-radius:12px;box-shadow:inset 0 0 0 1px #cfdcd2}
+.paper{box-shadow:0 9px 17px -7px #19372a5a,0 2px 4px #2035322b;position:relative}.paper img,.mini img{color-scheme:only light;display:block;width:100%;height:auto}
+.paper:before{content:"";position:absolute;inset:-7px;border:1px solid #6c9385;clip-path:polygon(0 0,12px 0,12px 12px,calc(100% - 12px) 12px,calc(100% - 12px) 0,100% 0,100% 12px,calc(100% - 12px) 12px,calc(100% - 12px) calc(100% - 12px),100% calc(100% - 12px),100% 100%,calc(100% - 12px) 100%,calc(100% - 12px) calc(100% - 12px),12px calc(100% - 12px),12px 100%,0 100%,0 calc(100% - 12px),12px calc(100% - 12px),12px 12px,0 12px)}
+.specs{margin:12px 0 0;font-size:12px;gap:5px;flex-wrap:wrap}
+blockquote{font-size:clamp(18px,1.48vw,22px);font-family:Georgia,serif;line-height:1.49;overflow-wrap:anywhere;min-height:67px}
+mark{background:#d5efad;padding:1px;color:#17392d}
+.source{font-size:12px;margin-top:12px;overflow-wrap:anywhere}
+.label{padding-top:23px;margin:22px 0 4px;border-top:1px solid var(--line)}
+.reading{font-size:14px;align-items:baseline;padding:8px 0;border-bottom:1px solid #e6ebe5;gap:8px}
+.reading span{flex-shrink:0;color:var(--muted)}.reading b{text-align:right;overflow-wrap:anywhere;font-weight:600}
+.link{margin:11px 0 0 -6px}
+.stop{background:#f0f3f6;border:1px solid var(--line);text-align:center;border-radius:11px;padding:38px 23px;min-height:230px;overflow-wrap:anywhere}
+.stop.Hold{background:repeating-linear-gradient(135deg,#f8e4c3 0 7px,#faefdb 7px 14px) top left/100% 9px no-repeat,#fef7e9;border-color:#f0debb;color:#713e0f}
+.stamp{display:grid;place-items:center;width:44px;height:44px;font-weight:750;border-radius:50%;border:1px solid currentColor;margin:0 auto 16px}
+.stop strong{font-size:20px;line-height:1.25}.stop p{max-width:365px;margin:9px auto;line-height:1.5}
+.decision{padding:18px 21px;background:#f0f5ef;border-radius:11px}
+.decision b{font-size:16px}.decision p,#panel p,.empty{font-size:14px;color:var(--muted);margin-top:4px}
+.empty{padding:18px}.primary,.secondary{white-space:nowrap;padding:12px 18px}
+.primary{background:#15573f;color:white}.primary:hover:enabled{background:#0a392d}
+footer.row{padding:0 4px 22px;flex-wrap:wrap}
+dialog{color:var(--ink);width:min(535px,96vw);padding:25px;box-shadow:0 20px 70px #0e29193d}
+dialog::backdrop{background:#0c221cb0}dialog .row{padding-bottom:16px;border-bottom:1px solid var(--line)}
+#panel h3{font-size:18px;margin:19px 0 6px}#panel p{line-height:1.65;margin:13px 0;overflow-wrap:anywhere}
+pre{background:#19352d;color:#d1efca;border-radius:8px;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+dialog.wide{width:min(799px,96vw)}.composer{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:22px}
+.mini{border:1px solid var(--line);box-shadow:0 3px 12px #1a392914}select{padding:5px;border:1px solid #adc8b7;background:white;border-radius:6px}
+@media(max-width:1090px){.workbench{grid-template-columns:1fr}.stage{padding:35px 12%}.paper{max-width:400px;margin:auto}aside{position:sticky;top:10px;height:calc(100vh - 122px)}.decision{flex-wrap:wrap}}
+@media(max-width:760px){main.wrap{display:flex;flex-direction:column;margin-top:12px;gap:12px}.bar{gap:6px;height:60px}.event{display:none}h1{font-size:18px;gap:6px}h1 svg{width:26px}#details,#sheet{font-size:12px;min-width:0;padding:8px}
+aside{height:290px;position:static}.head{padding:8px 15px 4px}.head h2{font-size:19px}.ticket{min-height:58px;padding:7px 17px}
+article{width:100%;padding:16px}.composer{grid-template-columns:1fr}.mini{width:min(200px,100%);margin:auto}.crumb{font-size:12px;gap:6px}.pager{gap:5px}.pager button{padding:5px 7px}.stage{padding:32px 8%}.decision{padding:13px}.workbench{margin-top:17px;padding:20px 0}.tag{padding:5px 7px}.sub{font-size:13px}footer.row{gap:4px}.reading{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <h1><svg viewBox="0 0 42 42" width="36" height="36" aria-hidden="true">
+ <rect x="3" y="8" width="33" height="26" rx="4" fill="none" stroke="#c2ed99" stroke-width="2" transform="rotate(-12 19 21)"/>
+ <rect x="9" y="11" width="31" height="24" rx="4" fill="#c2ed99"/><path d="M20 15h9 M15 22h19 M15 27h12" stroke="#17332e" stroke-linecap="round" stroke-width="2.5"/></svg>Badgeproof</h1>
+ <span class="event">Field Lab &nbsp; / &nbsp; Open Day</span>
+ <div class="push"></div>
+ <button id="details">Run details</button>
+ <button id="sheet" disabled>Sheet · 0 &nbsp; ↗</button>
+</div></header>
+<main class="wrap">
+ <aside>
+ <div class="row head"><h2>Inbox <span id="total"></span></h2><button id="follow">Save holds ↓</button></div>
+ <nav id="filters" aria-label="Filter queue"></nav>
+ <div class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg>
+ <input type="search" id="search" placeholder="Find a name, ticket or ID" aria-label="Search tickets"/></div>
+ <div id="queue" aria-label="Tickets" role="group"></div>
+ </aside>
+ <article id="record" aria-label="Ticket detail" aria-live="polite"></article>
+</main>
+<footer class="wrap row"><span>Local review · No printer connection</span><span>Selections last until this page closes or reloads.</span></footer>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="Close dialog">✕</button></div><div id="panel"></div></dialog>
+<script type="application/json" id="batch">{"rows":[{"ticket":"T201","member":"B201","printed":"Dana Elor","role":"Host","message":"For the badges I’m “Dana El-Or” with the hyphen. Thank you!","source":"notes.tsv::2","rosterRow":"roster.tsv::2","seen":"r1","current":"r1","readings":[{"action":"invalid","reason":"Option outside this note"},{"action":"invalid","reason":"Option outside this note"}],"messages":1,"route":"Hold","reason":"Option outside this note","svg":null,"pair":[{"raw":"{\"action\":\"keep\",\"choice\":\"D\"}","stop":"stop","usage":[217,11],"ms":8397,"value":{"action":"keep","choice":"D"}},{"raw":"{\"action\":\"keep\",\"choice\":\"D\"}","stop":"stop","usage":[221,11],"ms":182,"value":{"action":"keep","choice":"D"}}]},{"ticket":"T202","member":"B202","printed":"Noor Kahn","role":"Guest","message":"Your schedule already has “Noor Khan”. Could you match my badge to that spelling?","source":"notes.tsv::3","rosterRow":"roster.tsv::3","seen":"r1","current":"r1","readings":[{"action":"keep"},{"action":"keep"}],"messages":1,"route":"Hold","reason":"No clear confirmation of current name","svg":null,"pair":[{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[211,10],"ms":177,"value":{"action":"keep","choice":"-"}},{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[215,10],"ms":150,"value":{"action":"keep","choice":"-"}}]},{"ticket":"T203","member":"B203","printed":"Sara Pine","role":"Crew","message":"I’m the one with no h. Leave my badge as “Sara Pine”.","source":"notes.tsv::4","rosterRow":"roster.tsv::4","seen":"r1","current":"r1","readings":[{"action":"keep"},{"action":"keep"}],"messages":1,"route":"Keep","reason":"No reprint requested","svg":null,"pair":[{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[207,10],"ms":181,"value":{"action":"keep","choice":"-"}},{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[211,10],"ms":152,"value":{"action":"keep","choice":"-"}}]},{"ticket":"T204","member":"B204","printed":"Sara Pine","role":"Guest","message":"The old draft “Sara Pine” dropped an h. On my badge I need “Sarah Pine”.","source":"notes.tsv::5","rosterRow":"roster.tsv::5","seen":"r1","current":"r1","readings":[{"action":"change","label":"Sarah Pine","start":60,"end":70},{"action":"change","label":"Sarah Pine","start":60,"end":70}],"messages":1,"route":"Proof","reason":"Check spelling before export","label":"Sarah Pine","start":60,"end":70,"layout":{"lines":[{"text":"Sarah Pine","x":16.51248888888889,"baseline":32.21075555555555,"mm":56.97502}],"pt":32,"width":56.97502,"height":8.69244},"svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" style=\"color-scheme:only light\" viewBox=\"0 0 90 58\" role=\"img\" aria-label=\"Sarah Pine · B204\"\u003e\n  \u003crect width=\"90\" height=\"58\" fill=\"white\"/\u003e\n  \u003cpath d=\"M0 0h90v10H0z\" fill=\"#17332e\"/\u003e\n  \u003cg fill=\"#bded95\"\u003e\u003cpath d=\"M62 0l-6 10h2L64 0Z\"/\u003e\u003cpath d=\"M65 0l-6 10h2L67 0Z\"/\u003e\u003cpath d=\"M68 0l-6 10h2L70 0Z\"/\u003e\u003cpath d=\"M71 0l-6 10h2L73 0Z\"/\u003e\u003cpath d=\"M74 0l-6 10h2L76 0Z\"/\u003e\u003cpath d=\"M77 0l-6 10h2L79 0Z\"/\u003e\u003cpath d=\"M80 0l-6 10h2L82 0Z\"/\u003e\u003c/g\u003e\n  \u003cg font-family=\"Arial,sans-serif\" font-weight=\"700\"\u003e\n    \u003cpath fill=\"#bded95\" d=\"M5 7V3h2v1H6v1h1v1H6v1zm3 0V3h1v3h2v1z\"/\u003e\n    \u003ctext x=\"13.5\" y=\"6.36\" font-size=\"3.6\" letter-spacing=\".22\" fill=\"#fffefa\"\u003eFIELD LAB\u003c/text\u003e\n    \u003ctext x=\"37\" y=\"6.2\" font-size=\"2.8\" fill=\"#d0dfd8\"\u003eOPEN DAY\u003c/text\u003e\n    \u003cg fill=\"#132920\"\u003e\u003cg transform=\"translate(16.51249 32.21076) scale(0.011288888888888888 -0.011288888888888888)\"\u003e\u003cpath transform=\"translate(0 0)\" d=\"M314 -12Q205 -12 130.5 32.5Q56 77 25 157L169 209Q183 161 221.5 138Q260 115 315 115Q344 115 371 121.5Q398 128 416 143.5Q434 159 434 185Q434 220 400 239.5Q366 259 312 269L231 285Q177 296 130.5 318.5Q84 341 56 378.5Q28 416 28 473Q28 527 53 566Q78 605 119.5 630Q161 655 211 667.5Q261 680 311 680Q365 680 415.5 665Q466 650 506 618.5Q546 587 567 535L424 483Q411 517 377.5 535Q344 553 297 553Q251 553 220.5 536.5Q190 520 190 489Q190 464 211 446Q232 428 266 421L356 403Q397 395 439 382.5Q481 370 516.5 349.5Q552 329 574 295Q596 261 596 209Q596 156 571.5 114.5Q547 73 506.5 45Q466 17 416 2.5Q366 -12 314 -12Z\"/\u003e\u003cpath transform=\"translate(619 0)\" d=\"M195 -12Q148 -12 109 6Q70 24 47 56.5Q24 89 24 134Q24 195 66.5 231Q109 267 183 285Q257 303 353 310Q353 363 336 385Q319 407 270 407Q239 407 215.5 392.5Q192 378 184 348L56 394Q81 444 139.5 477Q198 510 283 510Q389 510 446 463Q503 416 503 303L503 194Q503 162 505 125Q507 88 511 55Q515 22 520 0L379 0L361 60Q333 21 290.5 4.5Q248 -12 195 -12ZM251 92Q296 92 326 116Q356 140 356 208L356 220Q277 213 229 198.5Q181 184 181 145Q181 121 201 106.5Q221 92 251 92Z\"/\u003e\u003cpath transform=\"translate(1172 0)\" d=\"M50 0L50 496L170 496L197 405Q220 465 260 489Q300 513 357 510L357 358Q345 360 336 360.5Q327 361 316 361Q261 361 231.5 335Q202 309 202 250L202 0Z\"/\u003e\u003cpath transform=\"translate(1531 0)\" d=\"M195 -12Q148 -12 109 6Q70 24 47 56.5Q24 89 24 134Q24 195 66.5 231Q109 267 183 285Q257 303 353 310Q353 363 336 385Q319 407 270 407Q239 407 215.5 392.5Q192 378 184 348L56 394Q81 444 139.5 477Q198 510 283 510Q389 510 446 463Q503 416 503 303L503 194Q503 162 505 125Q507 88 511 55Q515 22 520 0L379 0L361 60Q333 21 290.5 4.5Q248 -12 195 -12ZM251 92Q296 92 326 116Q356 140 356 208L356 220Q277 213 229 198.5Q181 184 181 145Q181 121 201 106.5Q221 92 251 92Z\"/\u003e\u003cpath transform=\"translate(2084 0)\" d=\"M50 0L50 668L202 668L202 430Q219 458 258.5 484Q298 510 355 510Q451 510 486.5 456.5Q522 403 522 302L522 0L370 0L370 264Q370 299 366 328Q362 357 346.5 374.5Q331 392 294 392Q246 392 224 357.5Q202 323 202 255L202 0Z\"/\u003e\u003cpath transform=\"translate(2976 0)\" d=\"M44 0L44 668L301 668Q388 668 456.5 650Q525 632 564.5 585Q604 538 604 450Q604 363 564.5 315.5Q525 268 456.5 250Q388 232 301 232L202 232L202 0ZM202 363L306 363Q343 363 372.5 370Q402 377 419.5 396Q437 415 437 450Q437 485 419.5 503.5Q402 522 372.5 528.5Q343 535 306 535L202 535Z\"/\u003e\u003cpath transform=\"translate(3602 0)\" d=\"M195 578Q158 578 131.5 604.5Q105 631 105 668Q105 706 131.5 732Q158 758 195 758Q233 758 259 732Q285 706 285 668Q285 631 259 604.5Q233 578 195 578ZM118 0L118 380L24 380L24 496L271 496L271 0Z\"/\u003e\u003cpath transform=\"translate(3917 0)\" d=\"M50 0L50 496L183 496L202 430Q219 458 258.5 484Q298 510 355 510Q451 510 486.5 456.5Q522 403 522 302L522 0L370 0L370 264Q370 299 366 328Q362 357 346.5 374.5Q331 392 294 392Q246 392 224 357.5Q202 323 202 255L202 0Z\"/\u003e\u003cpath transform=\"translate(4481 0)\" d=\"M296 -12Q216 -12 154.5 19.5Q93 51 58.5 110Q24 169 24 251Q24 330 60.5 388Q97 446 157.5 478Q218 510 290 510Q372 510 430.5 471.5Q489 433 519 365.5Q549 298 544 210L177 210Q181 158 215.5 132Q250 106 292 106Q327 106 352.5 116.5Q378 127 392 143L513 99Q474 42 415.5 15Q357 -12 296 -12ZM177 300L403 300Q402 348 370 372.5Q338 397 294 397Q251 397 217.5 374Q184 351 177 300Z\"/\u003e\u003c/g\u003e\u003c/g\u003e\n    \u003cpath d=\"M5 45H85\" stroke=\"#afc4b8\" stroke-width=\".28\"/\u003e\n    \u003ctext x=\"5\" y=\"52.6\" fill=\"#21473b\" font-size=\"3.8\"\u003eGuest\u003c/text\u003e\n    \u003ctext x=\"85\" y=\"52.6\" fill=\"#21473b\" text-anchor=\"end\" font-size=\"3.4\" letter-spacing=\".35\"\u003eB204\u003c/text\u003e\n  \u003c/g\u003e\u003c/svg\u003e","pair":[{"raw":"{\"action\":\"change\",\"choice\":\"B\"}","stop":"stop","usage":[215,10],"ms":159,"value":{"action":"change","choice":"B"}},{"raw":"{\"action\":\"change\",\"choice\":\"A\"}","stop":"stop","usage":[219,10],"ms":151,"value":{"action":"change","choice":"A"}}]},{"ticket":"T205","member":"B205","printed":"Jack Keene","role":"Guest","message":"My badge is fine. The typo is on the website where it says “Jax Keene”.","source":"notes.tsv::6","rosterRow":"roster.tsv::6","seen":"r1","current":"r1","readings":[{"action":"keep"},{"action":"keep"}],"messages":1,"route":"Keep","reason":"No reprint requested","svg":null,"pair":[{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[214,10],"ms":159,"value":{"action":"keep","choice":"-"}},{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[218,10],"ms":158,"value":{"action":"keep","choice":"-"}}]},{"ticket":"T206","member":"B206","printed":"Lisa Tan","role":"Guest","message":"If you still have room for a long name, could I use “Elisabeth Tan”?","source":"notes.tsv::7","rosterRow":"roster.tsv::7","seen":"r1","current":"r1","readings":[{"action":"change","label":"Elisabeth Tan","start":53,"end":66},{"action":"keep"}],"messages":1,"route":"Hold","reason":"Conditional or undecided wording","svg":null,"pair":[{"raw":"{\"action\":\"change\",\"choice\":\"A\"}","stop":"stop","usage":[214,10],"ms":172,"value":{"action":"change","choice":"A"}},{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[218,10],"ms":153,"value":{"action":"keep","choice":"-"}}]},{"ticket":"T207","member":"B207","printed":"Rue Felix","role":"Speaker","message":"Please fix “Rue Felix” on the badge. It should read “Rue Félix”.","source":"notes.tsv::8","rosterRow":"roster.tsv::8","seen":"r1","current":"r1","readings":[{"action":"change","label":"Rue Félix","start":53,"end":62},{"action":"change","label":"Rue Félix","start":53,"end":62}],"messages":1,"route":"Proof","reason":"Check spelling before export","label":"Rue Félix","start":53,"end":62,"layout":{"lines":[{"text":"Rue Félix","x":20.52568888888889,"baseline":32.21075555555555,"mm":48.94862}],"pt":32,"width":48.94862,"height":8.69244},"svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" style=\"color-scheme:only light\" viewBox=\"0 0 90 58\" role=\"img\" aria-label=\"Rue Félix · B207\"\u003e\n  \u003crect width=\"90\" height=\"58\" fill=\"white\"/\u003e\n  \u003cpath d=\"M0 0h90v10H0z\" fill=\"#17332e\"/\u003e\n  \u003cg fill=\"#bded95\"\u003e\u003cpath d=\"M62 0l-6 10h2L64 0Z\"/\u003e\u003cpath d=\"M65 0l-6 10h2L67 0Z\"/\u003e\u003cpath d=\"M68 0l-6 10h2L70 0Z\"/\u003e\u003cpath d=\"M71 0l-6 10h2L73 0Z\"/\u003e\u003cpath d=\"M74 0l-6 10h2L76 0Z\"/\u003e\u003cpath d=\"M77 0l-6 10h2L79 0Z\"/\u003e\u003cpath d=\"M80 0l-6 10h2L82 0Z\"/\u003e\u003c/g\u003e\n  \u003cg font-family=\"Arial,sans-serif\" font-weight=\"700\"\u003e\n    \u003cpath fill=\"#bded95\" d=\"M5 7V3h2v1H6v1h1v1H6v1zm3 0V3h1v3h2v1z\"/\u003e\n    \u003ctext x=\"13.5\" y=\"6.36\" font-size=\"3.6\" letter-spacing=\".22\" fill=\"#fffefa\"\u003eFIELD LAB\u003c/text\u003e\n    \u003ctext x=\"37\" y=\"6.2\" font-size=\"2.8\" fill=\"#d0dfd8\"\u003eOPEN DAY\u003c/text\u003e\n    \u003cg fill=\"#132920\"\u003e\u003cg transform=\"translate(20.52569 32.21076) scale(0.011288888888888888 -0.011288888888888888)\"\u003e\u003cpath transform=\"translate(0 0)\" d=\"M44 0L44 668L301 668Q388 668 456.5 651Q525 634 564.5 589Q604 544 604 461Q604 423 590 385.5Q576 348 541.5 317Q507 286 443 269L637 0L454 0L273 252L202 252L202 0ZM202 384L306 384Q362 384 399.5 398.5Q437 413 437 459Q437 506 399.5 520.5Q362 535 306 535L202 535Z\"/\u003e\u003cpath transform=\"translate(635 0)\" d=\"M222 -12Q156 -12 118.5 12.5Q81 37 65.5 84Q50 131 50 198L50 496L202 496L202 219Q202 151 222.5 128.5Q243 106 280 106Q325 106 345.5 136Q366 166 366 235L366 496L519 496L519 0L387 0L366 70Q344 33 311.5 10.5Q279 -12 222 -12Z\"/\u003e\u003cpath transform=\"translate(1205 0)\" d=\"M296 -12Q216 -12 154.5 19.5Q93 51 58.5 110Q24 169 24 251Q24 330 60.5 388Q97 446 157.5 478Q218 510 290 510Q372 510 430.5 471.5Q489 433 519 365.5Q549 298 544 210L177 210Q181 158 215.5 132Q250 106 292 106Q327 106 352.5 116.5Q378 127 392 143L513 99Q474 42 415.5 15Q357 -12 296 -12ZM177 300L403 300Q402 348 370 372.5Q338 397 294 397Q251 397 217.5 374Q184 351 177 300Z\"/\u003e\u003cpath transform=\"translate(2091 0)\" d=\"M44 0L44 668L522 668L522 529L202 529L202 413L522 413L522 274L202 274L202 0Z\"/\u003e\u003cpath transform=\"translate(2635 0)\" d=\"M296 -12Q216 -12 154.5 19.5Q93 51 58.5 110Q24 169 24 251Q24 330 60.5 388Q97 446 157.5 478Q218 510 290 510Q372 510 430.5 471.5Q489 433 519 365.5Q549 298 544 210L177 210Q181 158 215.5 132Q250 106 292 106Q327 106 352.5 116.5Q378 127 392 143L513 99Q474 42 415.5 15Q357 -12 296 -12ZM177 300L403 300Q402 348 370 372.5Q338 397 294 397Q251 397 217.5 374Q184 351 177 300ZM216 574Q244 608 271.5 641.5Q299 675 327 709Q342 727 368 727Q392 727 408 711Q424 695 424 671Q424 645 405 629Q386 616 367.5 602Q349 588 330 574Z\"/\u003e\u003cpath transform=\"translate(3201 0)\" d=\"M214 0Q153 0 117 10.5Q81 21 65.5 51.5Q50 82 50 140L50 668L202 668L202 180Q202 145 216 134.5Q230 124 268 124L311 124L311 0Z\"/\u003e\u003cpath transform=\"translate(3488 0)\" d=\"M195 578Q158 578 131.5 604.5Q105 631 105 668Q105 706 131.5 732Q158 758 195 758Q233 758 259 732Q285 706 285 668Q285 631 259 604.5Q233 578 195 578ZM118 0L118 380L24 380L24 496L271 496L271 0Z\"/\u003e\u003cpath transform=\"translate(3803 0)\" d=\"M0 0L184 259L15 496L181 496L267 375L352 496L518 496L349 259L533 0L367 0L267 143L166 0Z\"/\u003e\u003c/g\u003e\u003c/g\u003e\n    \u003cpath d=\"M5 45H85\" stroke=\"#afc4b8\" stroke-width=\".28\"/\u003e\n    \u003ctext x=\"5\" y=\"52.6\" fill=\"#21473b\" font-size=\"3.8\"\u003eSpeaker\u003c/text\u003e\n    \u003ctext x=\"85\" y=\"52.6\" fill=\"#21473b\" text-anchor=\"end\" font-size=\"3.4\" letter-spacing=\".35\"\u003eB207\u003c/text\u003e\n  \u003c/g\u003e\u003c/svg\u003e","pair":[{"raw":"{\"action\":\"change\",\"choice\":\"B\"}","stop":"stop","usage":[221,10],"ms":160,"value":{"action":"change","choice":"B"}},{"raw":"{\"action\":\"change\",\"choice\":\"A\"}","stop":"stop","usage":[225,10],"ms":151,"value":{"action":"change","choice":"A"}}]},{"ticket":"T208","member":"B208","printed":"Lee Vera","role":"Host","message":"For the badge change me to “李薇”.","source":"notes.tsv::9","rosterRow":"roster.tsv::9","seen":"r1","current":"r1","readings":[{"action":"invalid","reason":"No exact quoted name selected"},{"action":"change","label":"李薇","start":28,"end":30}],"messages":1,"route":"Hold","reason":"No exact quoted name selected","svg":null,"pair":[{"raw":"{\"action\":\"change\",\"choice\":\"-\"}","stop":"stop","usage":[200,10],"ms":186,"value":{"action":"change","choice":"-"}},{"raw":"{\"action\":\"change\",\"choice\":\"A\"}","stop":"stop","usage":[204,10],"ms":183,"value":{"action":"change","choice":"A"}}]},{"ticket":"T209","member":"B209","printed":"Ona Reed","role":"Guest","message":"For the invoice use “Ona M. Reed”. For my badge keep “Ona Reed”.","source":"notes.tsv::10","rosterRow":"roster.tsv::10","seen":"r1","current":"r1","readings":[{"action":"keep"},{"action":"keep"}],"messages":1,"route":"Keep","reason":"No reprint requested","svg":null,"pair":[{"raw":"{\"action\":\"keep\",\"choice\":\"B\"}","stop":"stop","usage":[215,10],"ms":154,"value":{"action":"keep","choice":"B"}},{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[219,10],"ms":155,"value":{"action":"keep","choice":"-"}}]},{"ticket":"T210","member":"B210","printed":"Hana Lima","role":"Guest","message":"Put “Hana L.” on my badge, please.","source":"notes.tsv::11","rosterRow":"roster.tsv::11","seen":"r1","current":"r3","readings":[{"action":"keep"},{"action":"keep"}],"messages":1,"route":"Hold","reason":"Newer roster revision","svg":null,"pair":[{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[204,10],"ms":183,"value":{"action":"keep","choice":"-"}},{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[208,10],"ms":149,"value":{"action":"keep","choice":"-"}}]},{"ticket":"T211","member":"B211","printed":"Akira Mills","role":"Volunteer","message":"Make the badge match my latest registration form, please.","source":"notes.tsv::12","rosterRow":"roster.tsv::12","seen":"r1","current":"r1","readings":[{"action":"keep"},{"action":"keep"}],"messages":1,"route":"Hold","reason":"No clear confirmation of current name","svg":null,"pair":[{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[197,10],"ms":192,"value":{"action":"keep","choice":"-"}},{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[201,10],"ms":153,"value":{"action":"keep","choice":"-"}}]},{"ticket":"T212","member":"B212","printed":"Lola Nunez","role":"Guest","message":"I typed “Lola Núñez” earlier, and that's right. Use it on my badge.","source":"notes.tsv::13","rosterRow":"roster.tsv::13","seen":"r1","current":"r1","readings":[{"action":"keep"},{"action":"keep"}],"messages":1,"route":"Hold","reason":"No clear confirmation of current name","svg":null,"pair":[{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[219,10],"ms":192,"value":{"action":"keep","choice":"-"}},{"raw":"{\"action\":\"keep\",\"choice\":\"-\"}","stop":"stop","usage":[223,10],"ms":176,"value":{"action":"keep","choice":"-"}}]},{"ticket":"T213","member":"B213","printed":"Cory Van","role":"Guest","message":"On the badge replace “Cory Van” with “Cory Vann”.","source":"notes.tsv::14","rosterRow":"roster.tsv::14","seen":"r1","current":"r1","readings":[{"action":"change","label":"Cory Vann","start":38,"end":47},{"action":"change","label":"Cory Vann","start":38,"end":47}],"messages":1,"route":"Proof","reason":"Check spelling before export","label":"Cory Vann","start":38,"end":47,"layout":{"lines":[{"text":"Cory Vann","x":18.019555555555556,"baseline":30.929466666666663,"mm":53.96089}],"pt":32,"width":53.96089,"height":9.49396},"svg":"\u003csvg xmlns=\"http://www.w3.org/2000/svg\" style=\"color-scheme:only light\" viewBox=\"0 0 90 58\" role=\"img\" aria-label=\"Cory Vann · B213\"\u003e\n  \u003crect width=\"90\" height=\"58\" fill=\"white\"/\u003e\n  \u003cpath d=\"M0 0h90v10H0z\" fill=\"#17332e\"/\u003e\n  \u003cg fill=\"#bded95\"\u003e\u003cpath d=\"M62 0l-6 10h2L64 0Z\"/\u003e\u003cpath d=\"M65 0l-6 10h2L67 0Z\"/\u003e\u003cpath d=\"M68 0l-6 10h2L70 0Z\"/\u003e\u003cpath d=\"M71 0l-6 10h2L73 0Z\"/\u003e\u003cpath d=\"M74 0l-6 10h2L76 0Z\"/\u003e\u003cpath d=\"M77 0l-6 10h2L79 0Z\"/\u003e\u003cpath d=\"M80 0l-6 10h2L82 0Z\"/\u003e\u003c/g\u003e\n  \u003cg font-family=\"Arial,sans-serif\" font-weight=\"700\"\u003e\n    \u003cpath fill=\"#bded95\" d=\"M5 7V3h2v1H6v1h1v1H6v1zm3 0V3h1v3h2v1z\"/\u003e\n    \u003ctext x=\"13.5\" y=\"6.36\" font-size=\"3.6\" letter-spacing=\".22\" fill=\"#fffefa\"\u003eFIELD LAB\u003c/text\u003e\n    \u003ctext x=\"37\" y=\"6.2\" font-size=\"2.8\" fill=\"#d0dfd8\"\u003eOPEN DAY\u003c/text\u003e\n    \u003cg fill=\"#132920\"\u003e\u003cg transform=\"translate(18.01956 30.92947) scale(0.011288888888888888 -0.011288888888888888)\"\u003e\u003cpath transform=\"translate(0 0)\" d=\"M369 -12Q265 -12 190 30Q115 72 75 150Q35 228 35 334Q35 440 76.5 517.5Q118 595 194 637.5Q270 680 373 680Q468 680 538.5 638Q609 596 647 525L507 474Q485 515 447 532.5Q409 550 368 550Q322 550 284 524.5Q246 499 224 450.5Q202 402 202 334Q202 229 250.5 173.5Q299 118 370 118Q408 118 448.5 134Q489 150 512 193L651 142Q611 71 537.5 29.5Q464 -12 369 -12Z\"/\u003e\u003cpath transform=\"translate(656 0)\" d=\"M287 -12Q218 -12 158 16Q98 44 61 102.5Q24 161 24 250Q24 340 61 397.5Q98 455 158 482.5Q218 510 287 510Q355 510 415 482.5Q475 455 512 397.5Q549 340 549 250Q549 161 512 102.5Q475 44 415 16Q355 -12 287 -12ZM287 106Q333 106 363.5 139Q394 172 394 250Q394 329 362.5 360.5Q331 392 287 392Q242 392 210.5 360.5Q179 329 179 250Q179 172 210 139Q241 106 287 106Z\"/\u003e\u003cpath transform=\"translate(1229 0)\" d=\"M50 0L50 496L170 496L197 405Q220 465 260 489Q300 513 357 510L357 358Q345 360 336 360.5Q327 361 316 361Q261 361 231.5 335Q202 309 202 250L202 0Z\"/\u003e\u003cpath transform=\"translate(1627 0)\" d=\"M65 -161L65 -51L95 -51Q129 -51 146 -48Q163 -45 172.5 -33.5Q182 -22 190 3L0 496L163 496L260 186L355 496L518 496L328 0Q304 -63 279.5 -98Q255 -133 217 -147Q179 -161 114 -161Z\"/\u003e\u003cpath transform=\"translate(2465 0)\" d=\"M236 0L10 668L174 668L327 177L481 668L646 668L419 0Z\"/\u003e\u003cpath transform=\"translate(3083 0)\" d=\"M195 -12Q148 -12 109 6Q70 24 47 56.5Q24 89 24 134Q24 195 66.5 231Q109 267 183 285Q257 303 353 310Q353 363 336 385Q319 407 270 407Q239 407 215.5 392.5Q192 378 184 348L56 394Q81 444 139.5 477Q198 510 283 510Q389 510 446 463Q503 416 503 303L503 194Q503 162 505 125Q507 88 511 55Q515 22 520 0L379 0L361 60Q333 21 290.5 4.5Q248 -12 195 -12ZM251 92Q296 92 326 116Q356 140 356 208L356 220Q277 213 229 198.5Q181 184 181 145Q181 121 201 106.5Q221 92 251 92Z\"/\u003e\u003cpath transform=\"translate(3636 0)\" d=\"M50 0L50 496L183 496L202 430Q219 458 258.5 484Q298 510 355 510Q451 510 486.5 456.5Q522 403 522 302L522 0L370 0L370 264Q370 299 366 328Q362 357 346.5 374.5Q331 392 294 392Q246 392 224 357.5Q202 323 202 255L202 0Z\"/\u003e\u003cpath transform=\"translate(4208 0)\" d=\"M50 0L50 496L183 496L202 430Q219 458 258.5 484Q298 510 355 510Q451 510 486.5 456.5Q522 403 522 302L522 0L370 0L370 264Q370 299 366 328Q362 357 346.5 374.5Q331 392 294 392Q246 392 224 357.5Q202 323 202 255L202 0Z\"/\u003e\u003c/g\u003e\u003c/g\u003e\n    \u003cpath d=\"M5 45H85\" stroke=\"#afc4b8\" stroke-width=\".28\"/\u003e\n    \u003ctext x=\"5\" y=\"52.6\" fill=\"#21473b\" font-size=\"3.8\"\u003eGuest\u003c/text\u003e\n    \u003ctext x=\"85\" y=\"52.6\" fill=\"#21473b\" text-anchor=\"end\" font-size=\"3.4\" letter-spacing=\".35\"\u003eB213\u003c/text\u003e\n  \u003c/g\u003e\u003c/svg\u003e","pair":[{"raw":"{\"action\":\"change\",\"choice\":\"B\"}","stop":"stop","usage":[215,10],"ms":153,"value":{"action":"change","choice":"B"}},{"raw":"{\"action\":\"change\",\"choice\":\"A\"}","stop":"stop","usage":[219,10],"ms":151,"value":{"action":"change","choice":"A"}}]},{"ticket":"T214","member":"B214","printed":"Cory Van","role":"Crew","message":"On the badge replace “Cory Vann” with “Cory Van”.","source":"notes.tsv::15","rosterRow":"roster.tsv::15","seen":"r1","current":"r1","readings":[{"action":"keep"},{"action":"change","label":"Cory Vann","start":22,"end":31}],"messages":1,"route":"Hold","reason":"Readings disagree","svg":null,"pair":[{"raw":"{\"action\":\"change\",\"choice\":\"B\"}","stop":"stop","usage":[215,10],"ms":152,"value":{"action":"change","choice":"B"}},{"raw":"{\"action\":\"change\",\"choice\":\"B\"}","stop":"stop","usage":[219,10],"ms":157,"value":{"action":"change","choice":"B"}}]}],"workbook":{"sheets":["Queue","Source"],"formulas":0,"counts":{"Hold":8,"Keep":3,"Proof":3},"damagedControl":"review.xlsx is corrupt or cannot be opened.","sha256":"0f7933a1dc2dbbdf2433e6a4fa2cabfbccaace0debc13aa9ad8b2cadd781f3b3"},"mode":"local-inference","model":{"repository":"XHToken/Spark-X2.6-1.7B-GGUF","revision":"547ea7e236a6021ff027eab8e393f1bc38b6de81","file":"Spark-X2.6-1.7B-Q4_K_M.gguf","sha256":"7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7"},"harness":"c0a82c0daec68be692b8feb52cf0c1d5a4240a30","host":"Vulkan1: Intel(R) Arc(TM) B580 Graphics (12118 MiB)","started":"2026-12-28T22:53:19.477Z","hashes":{"roster.tsv":"24ae063563013ebe5648348acf3de2bf7c433c175b48980d1520dca315d4a2cb","notes.tsv":"a3ee48caba8488cfdda57f3b7c1884bf842ab8838efb6b12f825bae481a953a9"},"invalidControl":"read_badge arguments do not match the tool schema: data/choice must be equal to one of the allowed values"}</script>
+<script>'use strict'
+function pack(rows, approved, skip = 0) {
+  if (!Number.isInteger(skip) || skip < 0 || skip > 7) throw Error('Invalid first slot')
+  const selected = rows.filter(r => r.route === 'Proof' && r.svg && approved.has(r.ticket))
+  if (!selected.length) return []
+  if (new Set(selected.map(r => r.member)).size !== selected.length) throw Error('Repeated member')
+  const slots = [...Array(skip).fill(null), ...selected]
+  const pages = []
+  for (let start = 0; start < slots.length; start += 8) pages.push(slots.slice(start, start + 8))
+  return pages
+}
+function cutSheet(slots, page, total) {
+  if (slots.length > 8 || !slots.some(Boolean)) throw Error('Empty or oversized page')
+  const body = slots.map((r, i) => {
+    if (!r) return ''
+    if (r.route !== 'Proof' || !r.svg || !/^T\d+$/.test(r.ticket)) throw Error('Unproved insert')
+    const x = 12.5 + (i % 2) * 95
+    const y = 25 + Math.floor(i / 2) * 63
+    const marks = 'M-2 0h1.7 M0 -2v1.7 M90.3 0H92 M90 -2v1.7 M-2 58h1.7 M0 58.3V60 M90.3 58H92 M90 58.3V60'
+    const insert = r.svg.replace('<svg ', '<svg width="90" height="58" ')
+    return '<g id="' + r.ticket + '" transform="translate(' + x + ' ' + y + ')"><path d="' + marks +
+      '" fill="none" stroke="#46544e" stroke-width=".16"/>' + insert + '</g>'
+  }).join('')
+  return '<svg style="color-scheme:only light" width="210mm" height="297mm" viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">' +
+    '<title>Field Lab · reviewed inserts</title><rect width="210" height="297" fill="white"/>' +
+    '<g font-family="Arial,sans-serif" font-size="3.5" fill="#344d44"><text x="12.5" y="14">FIELD LAB / 90 × 58 mm</text>' +
+    '<text text-anchor="end" x="197.5" y="14">PAGE ' + page + ' / ' + total + '</text>' +
+    '<text x="12.5" y="285">A4 at actual size · Measure this line before cutting</text>' +
+    '<path stroke="#17332e" stroke-width=".28" d="M125 284h50 M125 282v4 M175 282v4"/>' +
+    '<text x="179" y="285">50 mm</text></g>' + body + '</svg>'
+}
+const $ = id => document.getElementById(id)
+const batch = JSON.parse($('batch').textContent)
+const { rows, workbook } = batch
+const approved = new Set()
+const h = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const count = route => rows.filter(r => r.route === route).length
+const norm = s => s.normalize('NFD').replace(/\p{Mark}/gu, '').toLowerCase()
+// Isolate true print colors from browser styles that recolor inline SVG.
+const picture = (svg, alt) => '<img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '" alt="' + h(alt) + '">'
+const tag = route => '<span class="tag ' + route + '">' + route + '</span>'
+let filter = 'All', active = rows[0].ticket, skip = 0, page = 0
+
+function download(filename, data, type) {
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([data], { type }))
+  a.download = filename
+  document.body.append(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000)
+}
+
+function nextStep(r) {
+  if (r.route === 'Keep') return 'Compare the note with the current badge. No new insert will be made.'
+  if (r.reason.startsWith('Missing glyph')) return 'Find a font that covers the requested characters. Have the attendee check the result. Never substitute boxes.'
+  if (r.reason.startsWith('Too wide')) return 'Ask how to break the name across lines. Never shorten it without permission.'
+  if (r.messages > 1) return 'Compare the related tickets below. Request one confirmed spelling against the latest proof.'
+  if (r.seen !== r.current || /ID/.test(r.reason)) return 'Check the registration and latest proof before asking the attendee to resubmit.'
+  return 'Ask the attendee for the exact badge name in quotation marks. Send a new proof before cutting.'
+}
+
+function visible() {
+  const query = norm($('search').value.trim())
+  return rows.filter(r => (filter === 'All' || r.route === filter) &&
+    norm([r.ticket, r.printed, r.member, r.label, r.message, r.reason].join(' ')).includes(query))
+}
+function switchTo(id) {
+  active = id
+  refresh()
+  $('record').scrollIntoView({ block: 'nearest' })
+}
+function refresh() {
+  const list = visible()
+  if (!list.some(r => r.ticket === active)) active = list[0]?.ticket
+  $('filters').innerHTML = ['All','Proof','Hold','Keep'].map(f =>
+    `<button aria-pressed="${filter === f}" data-filter="${f}">${f} <span>${f === 'All' ? rows.length : count(f)}</span></button>`).join('')
+  $('total').textContent = list.length + (list.length === rows.length ? '' : ' / ' + rows.length)
+  $('queue').innerHTML = list.map(r => `<button class="ticket ${r.route}" aria-current="${r.ticket === active}" data-ticket="${r.ticket}">
+    <span class="short">${r.ticket}</span><span class="names"><b>${h(r.printed)}</b><small>${r.member} · ${h(r.role)}</small></span>
+    ${approved.has(r.ticket) ? '<span class="added">✓ On sheet</span>' : tag(r.route)}</button>`).join('') || '<p class="empty">No matching tickets.</p>'
+  $('sheet').textContent = 'Sheet · ' + approved.size + '  ↗'
+  $('sheet').disabled = approved.size === 0
+  const r = list.find(row => row.ticket === active)
+  if (!r) {
+    $('record').innerHTML = '<h2>No matching ticket</h2><p>Clear the search or choose another filter.</p>'
+    return
+  }
+  const i = list.indexOf(r)
+  const isProof = r.route === 'Proof'
+  const q = r.message
+  const highlighted = isProof ? h(q.slice(0,r.start)) + '<mark>' + h(q.slice(r.start,r.end)) + '</mark>' + h(q.slice(r.end)) : h(q)
+  const related = rows.filter(t => t.member === r.member && t.ticket !== active)
+  const actions = r.readings.map((a,k) => {
+    const choice = r.pair[k].value?.choice
+    const result = a.label || ({ keep: 'Keep current', ask: 'Ask attendee', invalid: 'Check request' })[a.action]
+    return `<div class="reading"><span>${k === 0 ? 'Original order' : 'Reversed order'}</span>
+      <b>${choice && choice !== '-' ? h(choice) + ' · ' : ''}${h(result)}</b></div>`
+  }).join('')
+  const proof = isProof ? `<div class="stage"><div class="paper">${picture(r.svg, r.label + ' · ' + r.member)}</div></div>
+    <div class="row specs"><span>90 × 58 mm</span><span>${r.layout.pt} pt · ${r.layout.lines.length === 1 ? '1 line' : '2 lines'}</span>
+    <span>${r.layout.width.toFixed(1)} / 78 mm</span></div>` :
+    `<div class="stop ${r.route}"><div class="stamp">${r.route === 'Hold' ? 'Ⅱ' : '✓'}</div>
+    <strong>${h(r.reason)}</strong><p>${h(nextStep(r))}</p>
+    ${related.map(t => `<button data-related="${t.ticket}">See ${t.ticket} →</button>`).join('')}</div>`
+  $('record').innerHTML = `<div class="row">
+    <div class="crumb">${r.ticket} &nbsp; / &nbsp; ${r.member} ${tag(r.route)}</div>
+    <div class="pager"><button aria-label="Previous ticket" data-select="${list[i-1]?.ticket || ''}" ${i ? '' : 'disabled'}>←</button>
+    <span>${i+1} / ${list.length}</span><button aria-label="Next ticket" data-select="${list[i+1]?.ticket || ''}" ${i+1 < list.length ? '' : 'disabled'}>→</button></div>
+    </div>
+    <h2>${h(r.label || r.printed)}</h2>
+    <div class="sub">${isProof ? 'Currently printed as <b>' + h(r.printed) + '</b> &nbsp; · &nbsp; ' : ''}${h(r.role)} &nbsp; · &nbsp; Proof ${h(r.seen)} / roster ${h(r.current)}</div>
+    <div class="workbench">
+     <section><div class="section-title">${isProof ? 'Insert preview' : 'Review decision'}</div>${proof}</section>
+     <section class="evidence">
+     <div class="section-title">Attendee note</div>
+     <blockquote>${highlighted}</blockquote>
+     <div class="source">${h(r.source)} &nbsp; / &nbsp; ${h(r.rosterRow)}</div>
+     <div class="section-title label">Local Spark readings</div>
+     ${actions}
+     <button class="link" id="inspect">Inspect model replies ↗</button>
+     </section>
+    </div>
+    <div class="decision row"><div><b>${isProof ? (approved.has(active) ? 'Included on this sheet' : 'Check the spelling and the ID') : 'No insert created'}</b>
+    <p>${isProof ? 'Only add this proof after checking the source.' : 'This ticket cannot be added to the cut sheet.'}</p></div>
+    ${isProof ? `<button class="primary" id="approve">${approved.has(active) ? 'Remove from sheet' : 'Add to sheet +'}</button>` :
+       (list[i+1] ? `<button class="secondary" data-select="${list[i+1].ticket}">Next ticket →</button>` : '')}</div>`
+  $('inspect').onclick = () => {
+    const readings = r.pair.map((p,k) => `<h3>${k ? 'Reversed' : 'Original'} order</h3><pre>${h(p.raw)}</pre>
+    <p>${h(p.stop || 'Incomplete')} · ${p.ms == null ? 'replay' : h(p.ms) + ' ms'}${p.usage ? ' · ' + h(p.usage.join(' in / ')) + ' out' : ''}</p>`).join('')
+    show(r.ticket + ' · Spark replies', `<p>${highlighted}</p>${readings}<p>Letters point to quoted spans in each order. A dash means no selection. The model cannot type a new name.</p>`)
+  }
+  if (isProof) $('approve').onclick = () => {
+    if (approved.has(active)) approved.delete(active)
+    else approved.add(active)
+    refresh()
+    $('approve').focus({ preventScroll: true })
+  }
+}
+
+$('filters').onclick = e => {
+  const f = e.target.closest('[data-filter]')?.dataset.filter
+  if (f) { filter = f; refresh(); $('queue').scrollTop = 0; $('filters').querySelector('[aria-pressed=true]').focus() }
+}
+$('queue').onclick = e => {
+  const target = e.target.closest('[data-ticket]')?.dataset.ticket
+  if (target) { switchTo(target); $('queue').querySelector('[aria-current=true]')?.focus({ preventScroll: true }) }
+}
+$('record').onclick = e => {
+  const { related, select } = e.target.dataset
+  if (related) { filter = 'All'; $('search').value = '' }
+  if (select || related) {
+    switchTo(select || related)
+    $('queue').querySelector('[aria-current=true]')?.scrollIntoView({ block:'nearest' })
+  }
+}
+$('search').oninput = () => { refresh(); $('queue').scrollTop = 0 }
+$('close').onclick = () => $('modal').close()
+function show(title, body, wide = false) {
+  $('modal').classList.toggle('wide', wide)
+  $('modalTitle').textContent = title
+  $('panel').innerHTML = body
+  if (!$('modal').open) $('modal').showModal()
+}
+
+function showSheet() {
+  const pages = pack(rows, approved, skip)
+  if (!pages.length) return
+  page = Math.min(page, pages.length - 1)
+  const svg = cutSheet(pages[page], page + 1, pages.length)
+  show('Reviewed inserts', `<div class="composer"><div class="mini">${picture(svg, 'Page ' + (page + 1) + ' · ' + pages[page].filter(Boolean).map(r => r.ticket).join(', '))}</div><section>
+    <h3>${approved.size} selected · ${pages.length} A4 ${pages.length === 1 ? 'page' : 'pages'}</h3>
+    <p>Skip used positions on the first sheet. Inserts follow inbox order, left to right.</p>
+    <label>First available position <select id="slot">${Array.from({length:8}, (_, i) => '<option value="' + i + '" ' + (skip === i ? 'selected' : '') + '>' + (i + 1) + '</option>').join('')}</select></label>
+    <p>${pages[page].filter(Boolean).map(r => r.ticket).join(' · ')}</p>
+    <div class="pager"><button id="back" aria-label="Previous page" ${page ? '' : 'disabled'}>←</button>
+    Page ${page+1} / ${pages.length} <button id="forward" aria-label="Next page" ${page + 1 < pages.length ? '' : 'disabled'}>→</button></div>
+    <p>Save each page separately. Use actual size on A4 and measure the 50 mm line before cutting.</p>
+    <button class="primary" id="save">Save page ${page+1} as SVG ↓</button>
+  </section></div>`, true)
+  $('slot').onchange = () => { skip = Number($('slot').value); page = 0; showSheet(); $('slot').focus() }
+  $('back').onclick = () => { page--; showSheet() }
+  $('forward').onclick = () => { page++; showSheet() }
+  $('save').onclick = () => download('field-lab-' + (page+1) + '.svg', svg, 'image/svg+xml')
+}
+$('sheet').onclick = () => { page = 0; showSheet() }
+$('follow').disabled = !count('Hold')
+$('follow').onclick = () => {
+  const header = 'ticket\tmember\tissue\tnext_action'
+  const tasks = rows.filter(r => r.route === 'Hold').map(r => [r.ticket, r.member, r.reason, nextStep(r)].join('\t'))
+  download('follow-up.tsv', [header,...tasks].join('\n') + '\n', 'text/tab-separated-values;charset=utf-8')
+}
+$('details').onclick = () => {
+  show('Run details', `<h3>${batch.mode === 'local-inference' ? 'Local Spark inference' : 'Replay of recorded replies'}</h3>
+  <p>${h(batch.started)}<br>${h(batch.host || 'Recorded data')}<br>${h(batch.model.repository)}</p>
+  <div class="source">Model revision · ${h(batch.model.revision)}</div>
+  <h3>SparkACEHarness</h3><div class="source">Commit · ${h(batch.harness)}</div>
+  <p>Read roster and tickets → verify two readings → build workbook → reopen both sheets.</p>
+  <h3>Workbook checked</h3><p>${rows.length} rows per sheet · ${workbook.formulas} formulas<br>
+  ${Object.entries(workbook.counts).map(([k,v]) => h(k) + ' ' + h(v)).join(' · ')}</p>
+  <div class="source">review.xlsx SHA-256 · ${h(workbook.sha256)}</div>
+  <h3>Deliberate failures</h3><p>Bad option rejected · ${h(batch.invalidControl)}<br>
+  Damaged copy rejected · ${h(workbook.damagedControl)}</p>`)
+}
+refresh()
+
+</script></body></html>
