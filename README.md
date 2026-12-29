@@ -4,6 +4,8 @@
 
 An event volunteer has a stack of paper inserts and a queue of last-minute messages. Badgeproof puts each correction beside its original wording, checks the actual letter shapes and produces a cut sheet of just the proofs the volunteer selects. Nothing is sent to a printer or written back to registration.
 
+[Watch the 2:12 walkthrough](https://raw.githubusercontent.com/phantom755/badgeproof/main/walkthrough/Badgeproof.mp4) · [Chapters, text descriptions and replay code](walkthrough/README.md)
+
 [Download the project ZIP](https://github.com/phantom755/badgeproof/archive/refs/heads/main.zip) and open **sample/review.html** locally. No install, account, server or model is needed to inspect this run. The event and people are fictional. The screenshots use a browser with a dark theme.
 
 ![The host’s badge, the original note and the two Spark readings](sample/proof.jpg)
@@ -29,7 +31,7 @@ The [skill receipts](sample/delivery.json) list each Harness operation, authoriz
 
 The example contains only T01 and T15, with the name outlines embedded in SVG. The two inserts are 90 × 58 mm each. A separate reproduction of the selected sheet matched the browser preview byte for byte.
 
-![A brochure spelling and a badge spelling disagree on T19](sample/conflict.jpg)
+![T19 is on hold because the second reading picked the brochure name](sample/conflict.jpg)
 
 T19 is a real miss. The note explicitly says **Jin Sun-Wu** for the badge. The second reading picked the brochure credit. The volunteer gets a hold and the complete message.
 
