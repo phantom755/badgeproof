@@ -1,0 +1,130 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.520
+Badgeproof. At a fictional event, two badges
+say Alex Kim.
+
+00:00:03.600 --> 00:00:07.120
+Only one person asked for an accent. Which
+badge needs replacing?
+
+00:00:07.200 --> 00:00:11.920
+Host B101 asks for Álex Kim. Speaker B102
+wants to keep Alex Kim.
+
+00:00:12.000 --> 00:00:16.720
+Match each ticket to the roster by member ID.
+The name alone cannot tell them apart.
+
+00:00:16.800 --> 00:00:21.520
+Spark-X2.6-1.7B runs locally. It chooses an
+action and a letter pointing to text in the
+note.
+
+00:00:21.600 --> 00:00:26.320
+Reverse the choices. B, then A. Both select
+Álex Kim, including the accent.
+
+00:00:26.400 --> 00:00:29.920
+Open Inspect model replies. The two recorded
+answers for T01 point to the same text.
+
+00:00:30.000 --> 00:00:33.520
+The two prompts use the same model. A match
+still needs a human check.
+
+00:00:33.600 --> 00:00:38.320
+SparkACEHarness reads the roster and notes.
+The host checks the replies and the fit.
+
+00:00:38.400 --> 00:00:43.120
+The Harness writes review.xlsx, counts the
+decisions, then reopens Queue and Source.
+
+00:00:43.200 --> 00:00:46.720
+Run details shows 30 rows on each sheet. The
+local check matched 589 cells against
+ledger.tsv and evidence.tsv.
+
+00:00:46.800 --> 00:00:50.320
+An invalid choice and a damaged workbook both
+failed the checks.
+
+00:00:50.400 --> 00:00:53.920
+The host’s note, ID and rendered insert
+agree. The speaker keeps the original.
+
+00:00:54.000 --> 00:00:57.520
+A volunteer can now add T01 to the sheet.
+There is no printer connection.
+
+00:00:57.600 --> 00:01:01.120
+T15 needs the entire name Ella Madeleine
+Norwood-Banks.
+
+00:01:01.200 --> 00:01:04.720
+At 30 points it fits in two lines. Check it
+and add the second proof.
+
+00:01:04.800 --> 00:01:08.320
+Open Sheet. Only T01 and T15 were selected.
+
+00:01:08.400 --> 00:01:11.920
+Set the first available position to four,
+leaving three used spaces blank. Save as SVG.
+
+00:01:12.000 --> 00:01:15.520
+The saved A4 file contains the two selected
+inserts. Check the IDs before cutting.
+
+00:01:15.600 --> 00:01:19.120
+Use actual size and measure the 50 mm line on
+paper. This demo stops at the file.
+
+00:01:19.200 --> 00:01:23.920
+T19 says Jin S. for the brochure and Jin
+Sun-Wu for the badge.
+
+00:01:24.000 --> 00:01:28.720
+Both replies chose B. The second B points to
+the brochure name. The desk holds the ticket.
+
+00:01:28.800 --> 00:01:32.720
+Compared with the fixed key, 26 of 30
+decisions matched. On 14 more messages, 10
+matched.
+
+00:01:32.800 --> 00:01:36.720
+All 12 proposed proofs had the expected name.
+Eight extra holds cost the volunteer time.
+
+00:01:36.800 --> 00:01:40.720
+These are synthetic cases. A correct hold is
+different from a missed correction.
+
+00:01:40.800 --> 00:01:46.720
+The same model ran separately on an Intel Arc
+B580 and AMD Radeon RX 7900 XTX.
+
+00:01:46.800 --> 00:01:52.720
+87 of 88 raw replies matched. All 44 actions
+and all 12 proposed layouts matched.
+
+00:01:52.800 --> 00:01:57.520
+T208 requests two characters. On the Arc, the
+first reading chose no exact name.
+
+00:01:57.600 --> 00:02:02.320
+On the Radeon, the name was selected, but the
+badge font lacked both characters. Both runs
+held the ticket.
+
+00:02:02.400 --> 00:02:07.120
+Unzip Badgeproof and open sample/review.html.
+Search Alex and compare the two IDs.
+
+00:02:07.200 --> 00:02:11.920
+Individual entry by phantom755. OpenAI Codex
+built the workflow and this film. Spark made
+the recorded choices.
+
